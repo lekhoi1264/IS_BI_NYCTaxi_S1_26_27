@@ -1,0 +1,55 @@
+# ===== Du lieu lon: moi nguoi tu tai / tu dung lai bang pipeline =====
+data/raw/
+data/duckdb_tmp/
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp/
+*.parquet
+
+# ===== Moi truong Python =====
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ===== Cau hinh rieng tung may (chi push file mau .env.example) =====
+.env
+.env.*
+!.env.example
+ket_qua_moi_truong.txt
+
+# ===== Mage tu sinh =====
+.file_versions/
+.variables/
+.logs/
+.cache/
+.ssh_tunnel/
+mage_data/
+mage-ai.db
+
+# ===== dbt tu sinh =====
+target/
+dbt_packages/
+logs/
+*.log
+.user.yml
+
+# ===== Power BI: file .pbix chua du lieu, gui qua Drive =====
+*.pbix
+
+# ===== Khong thuoc san pham =====
+seminar_record/
+.github/modernize/
+outputs/
+
+# Bao cao quan ly rieng
+07_Project.pdf
+*.docx
+Data_Profiling.ipynb
+
+# ===== File rac cua Windows / Office / VS Code =====
+~$*
+Thumbs.db
+desktop.ini
+.vscode/
