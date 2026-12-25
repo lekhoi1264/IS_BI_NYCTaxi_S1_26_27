@@ -4,10 +4,37 @@ config-version: 2
 profile: taxi
 
 model-paths: ["models"]
+seed-paths: ["seeds"]
 test-paths: ["tests"]
 macro-paths: ["macros"]
 target-path: target
 clean-targets: ["target"]
+
+vars:
+  # Phạm vi phân tích (QU12) và phạm vi DIM_DATE (chuyến cuối 2024 có thể kết thúc sang 2025)
+  pickup_from: '2023-01-01'
+  pickup_to: '2025-01-01'      # không bao gồm
+  dim_date_to: '2025-01-31'
+  # Ngưỡng chuyến hợp lệ cho chỉ số trung bình (QU10)
+  max_valid_miles: 100
+  max_valid_hours: 24
+  max_valid_mph: 80
+
+seeds:
+  taxi:
+    +schema: stage             # danh mục từ Data Dictionary và quy ước của nhóm
+    seed_vendor:
+      +column_types: {vendor_key: smallint, vendor_id: tinyint}
+    seed_payment_type:
+      +column_types: {payment_type_key: smallint, payment_type_id: tinyint, is_card: boolean}
+    seed_rate_code:
+      +column_types: {rate_code_key: smallint, rate_code_id: tinyint}
+    seed_passenger_group:
+      +column_types: {passenger_group_key: smallint, min_passengers: tinyint, max_passengers: tinyint, sort_order: tinyint}
+    seed_distance_band:
+      +column_types: {distance_band_key: smallint, min_miles: "decimal(6,2)", max_miles: "decimal(6,2)", sort_order: tinyint}
+    seed_holiday:
+      +column_types: {holiday_date: date}
 
 models:
   taxi:
@@ -17,6 +44,9 @@ models:
     dds:
       +schema: dds
       +materialized: table
+    etl:
+      +schema: etl
+      +materialized: view
     olap:
       +schema: olap
       +materialized: table

@@ -1,0 +1,5 @@
+passenger_group_key,group_name,min_passengers,max_passengers,sort_order
+-1,Không xác định,,,4
+1,1 khách,1,1,1
+2,2-4 khách,2,4,2
+3,5+ khách,5,6,3

@@ -1,6 +1,13 @@
 version: 2
 
 sources:
+  - name: etl
+    schema: etl
+    description: Metadata và trạng thái nạp
+    tables:
+      - name: metadata
+      - name: dds_load
+
   - name: stage
     schema: stage
     description: Dữ liệu nguồn, đã thống nhất tên cột và kiểu, chưa làm sạch
@@ -18,21 +25,21 @@ sources:
             tests: [not_null]
           - name: vendor_id
             tests:
-              - accepted_values: {values: [1, 2, 6, 7], quote: false}
+              - accepted_values: {arguments: {values: [1, 2, 6, 7], quote: false}}
           - name: payment_type
             tests:
-              - accepted_values: {values: [0, 1, 2, 3, 4, 5, 6], quote: false}
+              - accepted_values: {arguments: {values: [0, 1, 2, 3, 4, 5, 6], quote: false}}
           - name: rate_code_id
             tests:
-              - accepted_values: {values: [1, 2, 3, 4, 5, 6, 99], quote: false}
+              - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 99], quote: false}}
           - name: pu_location_id
             tests:
               - not_null
-              - relationships: {to: "source('stage', 'zone_lookup')", field: location_id}
+              - relationships: {arguments: {to: "source('stage', 'zone_lookup')", field: location_id}}
           - name: do_location_id
             tests:
               - not_null
-              - relationships: {to: "source('stage', 'zone_lookup')", field: location_id}
+              - relationships: {arguments: {to: "source('stage', 'zone_lookup')", field: location_id}}
           - name: total_amount
             tests: [not_null]
       - name: zone_lookup
@@ -45,4 +52,4 @@ sources:
             tests:
               - unique
               - not_null
-              - relationships: {to: "source('stage', 'zone_lookup')", field: location_id}
+              - relationships: {arguments: {to: "source('stage', 'zone_lookup')", field: location_id}}

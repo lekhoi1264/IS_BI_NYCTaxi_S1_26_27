@@ -1,0 +1,8 @@
+payment_type_key,payment_type_id,payment_name,payment_group,is_card
+1,0,Flex Fare trip,Flex Fare,false
+2,1,Credit card,Thẻ,true
+3,2,Cash,Tiền mặt,false
+4,3,No charge,Không thu tiền,false
+5,4,Dispute,Tranh chấp,false
+6,5,Unknown,Không xác định,false
+7,6,Voided trip,Không thu tiền,false

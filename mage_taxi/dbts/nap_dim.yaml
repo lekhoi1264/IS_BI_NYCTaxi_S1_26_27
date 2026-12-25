@@ -1,0 +1,1 @@
+--select path:seeds path:models/dds --exclude fact_trip --resource-type seed --resource-type model

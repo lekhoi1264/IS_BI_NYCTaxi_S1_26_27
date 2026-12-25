@@ -30,7 +30,7 @@ REF_DIR = REPO_DIR / "data" / "ref"
 WAREHOUSE = BI_HOME / "warehouse.duckdb"
 TMP_DIR = BI_HOME / "tmp"
 EXPORT_DIR = BI_HOME / "export"
-MEMORY_LIMIT = os.environ.get("BI_MEMORY_LIMIT", "8GB")
+MEMORY_LIMIT = os.environ.get("BI_MEMORY_LIMIT", "4GB")
 
 # dbt (profiles.yml) đọc các biến này
 os.environ["BI_WAREHOUSE"] = WAREHOUSE.as_posix()

@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Ngày, 01/01/2023 - 31/01/2025, thêm thành viên -1
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+      - name: full_date
+        tests: [unique]
+  - name: dim_time
+    description: Giờ trong ngày và khung giờ (QU9)
+    columns:
+      - name: time_key
+        tests: [unique, not_null]
+  - name: dim_location
+    description: Zone, borough, tọa độ tâm. SCD Type 1
+    columns:
+      - name: location_key
+        tests: [unique, not_null]
+      - name: location_id
+        tests: [unique]
+      - name: borough_group
+        tests:
+          - accepted_values: {arguments: {values: [Manhattan, Brooklyn, Queens, Bronx, Staten Island, Khác]}}
+  - name: dim_vendor
+    description: Nhà cung cấp TPEP. SCD Type 1
+    columns:
+      - name: vendor_key
+        tests: [unique, not_null]
+      - name: vendor_id
+        tests: [unique]
+  - name: dim_payment_type
+    description: Hình thức thanh toán
+    columns:
+      - name: payment_type_key
+        tests: [unique, not_null]
+      - name: payment_type_id
+        tests: [unique, not_null]
+  - name: dim_rate_code
+    description: Loại biểu giá
+    columns:
+      - name: rate_code_key
+        tests: [unique, not_null]
+      - name: rate_code_id
+        tests: [unique, not_null]
+  - name: dim_passenger_group
+    description: Nhóm hành khách (QU7)
+    columns:
+      - name: passenger_group_key
+        tests: [unique, not_null]
+  - name: dim_distance_band
+    description: Nhóm quãng đường (QU8), cận dưới tính vào nhóm
+    columns:
+      - name: distance_band_key
+        tests: [unique, not_null]
+  - name: dim_trip_flag
+    description: Junk dimension gom các cờ của chuyến
+    columns:
+      - name: trip_flag_key
+        tests: [unique, not_null]
+  - name: fact_trip
+    description: Mỗi dòng là một bản ghi chuyến đi đã làm sạch
+    columns:
+      - name: trip_key
+        tests: [unique, not_null]
+      - name: pickup_date_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: dropoff_date_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_date'), field: date_key}}
+      - name: pickup_time_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_time'), field: time_key}}
+      - name: dropoff_time_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_time'), field: time_key}}
+      - name: pickup_location_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_location'), field: location_key}}
+      - name: dropoff_location_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_location'), field: location_key}}
+      - name: vendor_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_vendor'), field: vendor_key}}
+      - name: payment_type_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_payment_type'), field: payment_type_key}}
+      - name: rate_code_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_rate_code'), field: rate_code_key}}
+      - name: passenger_group_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_passenger_group'), field: passenger_group_key}}
+      - name: distance_band_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_distance_band'), field: distance_band_key}}
+      - name: trip_flag_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_trip_flag'), field: trip_flag_key}}

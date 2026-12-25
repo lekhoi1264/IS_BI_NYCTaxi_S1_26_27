@@ -1,0 +1,76 @@
+name: p02_nap_dds
+uuid: p02_nap_dds
+description: Stage -> DDS. Nap Dim, loc dong loi, nap Fact theo thang, doi soat va kiem thu
+type: python
+# Cac khoi noi tiep nhau vi DuckDB chi cho mot tien trinh ghi tai mot thoi diem
+blocks:
+- name: khoi_tao_kho
+  uuid: khoi_tao_kho
+  type: data_loader
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks: []
+  downstream_blocks:
+  - nap_dim
+- name: nap_dim
+  uuid: nap_dim
+  type: dbt
+  language: yaml
+  executor_type: local_python
+  configuration:
+    dbt_project_name: dbt/taxi
+    dbt:
+      command: build
+  upstream_blocks:
+  - khoi_tao_kho
+  downstream_blocks:
+  - loc_dong_loi
+- name: loc_dong_loi
+  uuid: loc_dong_loi
+  type: dbt
+  language: yaml
+  executor_type: local_python
+  configuration:
+    dbt_project_name: dbt/taxi
+    dbt:
+      command: run
+  upstream_blocks:
+  - nap_dim
+  downstream_blocks:
+  - nap_fact
+- name: nap_fact
+  uuid: nap_fact
+  type: dbt
+  language: yaml
+  executor_type: local_python
+  configuration:
+    dbt_project_name: dbt/taxi
+    dbt:
+      command: run
+  upstream_blocks:
+  - loc_dong_loi
+  downstream_blocks:
+  - doi_soat_dds
+- name: doi_soat_dds
+  uuid: doi_soat_dds
+  type: custom
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks:
+  - nap_fact
+  downstream_blocks:
+  - kiem_thu_dds
+- name: kiem_thu_dds
+  uuid: kiem_thu_dds
+  type: dbt
+  language: yaml
+  executor_type: local_python
+  configuration:
+    dbt_project_name: dbt/taxi
+    dbt:
+      command: test
+  upstream_blocks:
+  - doi_soat_dds
+  downstream_blocks: []

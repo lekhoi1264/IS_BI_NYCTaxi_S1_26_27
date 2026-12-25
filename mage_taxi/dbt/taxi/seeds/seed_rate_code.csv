@@ -1,0 +1,8 @@
+rate_code_key,rate_code_id,rate_code_name,rate_group
+1,1,Standard rate,Theo đồng hồ
+2,2,JFK,Sân bay
+3,3,Newark,Sân bay
+4,4,Nassau or Westchester,Ngoại thành
+5,5,Negotiated fare,Thỏa thuận
+6,6,Group ride,Đi chung
+7,99,Null/unknown,Không xác định

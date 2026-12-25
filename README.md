@@ -28,10 +28,12 @@ Kích hoạt môi trường trước: `C:\venvs\bi\Scripts\Activate.ps1`
 |---|---|
 | `python run.py mage` | Mở Mage tại http://localhost:6789 |
 | `python run.py stage --months 2023-01` | Nạp stage không qua Mage; dùng `all` cho cả 24 tháng |
-| `python run.py dbt test` | Chạy kiểm thử dbt |
+| `python run.py dds` | Nạp Stage → DDS và kiểm thử, chỉ xử lý các tháng mới |
+| `python run.py dds --full-refresh` | Dựng lại toàn bộ Fact, cần khi đổi luật hoặc đổi file trong `seeds/` |
+| `python run.py dbt test` | Chạy riêng kiểm thử dbt |
 | `python run.py status` | Xem trạng thái nạp từng nguồn |
 
-Trong Mage, pipeline `p01_nap_stage` có hai biến: `months` (`2023-01`, `2023-01,2023-02` hoặc `all`)
+Trong Mage, chạy lần lượt `p01_nap_stage` rồi `p02_nap_dds`. Pipeline `p01_nap_stage` có hai biến: `months` (`2023-01`, `2023-01,2023-02` hoặc `all`)
 và `force` (`true` để nạp lại dù file không đổi).
 
 ## Cấu trúc
@@ -43,17 +45,23 @@ data/ref/                  Taxi Zone Lookup, Shapefile, Data Dictionary
 mage_taxi/
   utils/                   cấu hình, khởi tạo kho, nạp stage
   data_loaders/, custom/   các khối của pipeline
-  pipelines/               p01_nap_stage: Source -> Stage
-  dbt/taxi/                model và test dbt
+  pipelines/               p01_nap_stage: Source -> Stage; p02_nap_dds: Stage -> DDS
+  dbts/                    lệnh chọn model của các khối dbt
+  dbt/taxi/
+    seeds/                 danh mục Vendor, Payment, Rate code, nhóm khách, nhóm quãng đường, ngày lễ
+    models/staging/        months_to_load (tháng cần nạp), trips_reject (dòng bị loại)
+    models/dds/            9 Dim và fact_trip
+    models/etl/            dds_reconciliation (đối soát Stage = Fact + Reject)
+    tests/                 kiểm thử nghiệp vụ
 ```
 
 ## Các schema trong kho
 
 | Schema | Nội dung |
 |---|---|
-| `etl` | `metadata` (trạng thái, LSET, CET từng nguồn), `load_log` (lịch sử nạp) |
-| `stage` | `trips_raw`, `zone_lookup`, `zone_shape` |
-| `dds` | Fact và Dim |
+| `etl` | `metadata` (trạng thái, LSET, CET từng nguồn), `load_log` (lịch sử nạp), `dds_load` (tháng đã vào Fact), `dds_reconciliation` (đối soát) |
+| `stage` | `trips_raw`, `zone_lookup`, `zone_shape`, `trips_reject`, các bảng `seed_*` |
+| `dds` | `fact_trip` và 9 bảng `dim_*` |
 | `olap` | Cube và bảng tổng hợp |
 
 ## Lỗi thường gặp

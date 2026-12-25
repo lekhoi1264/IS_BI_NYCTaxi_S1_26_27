@@ -35,6 +35,12 @@ CREATE TABLE IF NOT EXISTS etl.load_log (
     message      VARCHAR
 );
 
+-- Tháng nào đã vào Fact, theo phiên bản Stage nào (dùng cho nạp tăng dần Stage -> DDS)
+CREATE TABLE IF NOT EXISTS etl.dds_load (
+    source_file  VARCHAR PRIMARY KEY,
+    lset         TIMESTAMP             -- LSET của Stage tại lần nạp Fact gần nhất
+);
+
 CREATE TABLE IF NOT EXISTS stage.trips_raw (
     source_file            VARCHAR NOT NULL,  -- tháng của file nguồn, ví dụ 2023-01
     source_row             BIGINT  NOT NULL,  -- vị trí dòng trong file, dùng để truy vết

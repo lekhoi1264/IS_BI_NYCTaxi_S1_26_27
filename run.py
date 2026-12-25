@@ -2,6 +2,7 @@
 
     python run.py mage                      Mở giao diện Mage tại http://localhost:6789
     python run.py stage --months 2023-01    Nạp stage không qua Mage (một tháng, nhiều tháng hoặc all)
+    python run.py dds                       Nạp Stage -> DDS (chỉ các tháng mới) và kiểm thử
     python run.py dbt test                  Chạy một lệnh dbt bất kỳ
     python run.py status                    Xem trạng thái các nguồn đã nạp
 """
@@ -43,20 +44,26 @@ def main() -> int:
     s = sub.add_parser("stage")
     s.add_argument("--months", default="2023-01")
     s.add_argument("--force", action="store_true", help="nạp lại dù file không đổi")
+    f = sub.add_parser("dds")
+    f.add_argument("--full-refresh", action="store_true",
+                   help="dựng lại toàn bộ Fact, cần khi đổi luật hoặc đổi ranh giới nhóm trong Dim")
     sub.add_parser("status")
     d = sub.add_parser("dbt")
     d.add_argument("args", nargs=argparse.REMAINDER)
     a = p.parse_args()
 
     os.environ.setdefault("DBT_SEND_ANONYMOUS_USAGE_STATS", "false")
-    if a.cmd == "mage":
+    if a.cmd != "status":
         warehouse.init_warehouse()
+    if a.cmd == "mage":
         return subprocess.call([tool("mage"), "start", "mage_taxi", "--port", a.port], cwd=ROOT)
-    if a.cmd == "dbt":
-        return subprocess.call([tool("dbt"), *a.args, "--profiles-dir", "."],
+    if a.cmd in ("dbt", "dds"):
+        args = a.args if a.cmd == "dbt" else [
+            "build", "--exclude", "source:stage", *(["--full-refresh"] if a.full_refresh else [])]
+        return subprocess.call([tool("dbt"), *args, "--profiles-dir", "."],
                                cwd=ROOT / "mage_taxi" / "dbt" / "taxi")
     if a.cmd == "stage":
-        print("Kho:", warehouse.init_warehouse())
+        print("Kho:", config.WAREHOUSE)
         load_stage.load_zones(a.force)
         load_stage.load_trips(a.months, a.force)
         df = load_stage.check_stage()

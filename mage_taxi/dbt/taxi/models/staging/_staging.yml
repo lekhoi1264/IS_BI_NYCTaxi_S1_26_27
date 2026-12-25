@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: months_to_load
+    description: Các tháng cần nạp vào DDS (Stage mới hơn Fact)
+  - name: trips_reject
+    description: Dòng bị loại khỏi Fact, kèm mã và lý do
+    columns:
+      - name: reject_code
+        tests:
+          - not_null
+          - accepted_values: {arguments: {values: [E01, E02, E03, D01]}}

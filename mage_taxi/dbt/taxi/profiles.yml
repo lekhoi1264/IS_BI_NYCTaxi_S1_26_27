@@ -6,7 +6,7 @@ taxi:
       path: "{{ env_var('BI_WAREHOUSE') }}"
       schema: main
       threads: 1
-      settings:
-        memory_limit: "{{ env_var('BI_MEMORY_LIMIT', '8GB') }}"
+      config_options:
+        memory_limit: "{{ env_var('BI_MEMORY_LIMIT', '4GB') }}"
         temp_directory: "{{ env_var('BI_TMP_DIR') }}"
-        preserve_insertion_order: false
+        preserve_insertion_order: "false"
