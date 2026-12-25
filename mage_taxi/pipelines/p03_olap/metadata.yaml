@@ -1,0 +1,40 @@
+name: p03_olap
+uuid: p03_olap
+description: DDS -> OLAP. Dung bang tong hop va cube, kiem thu, xuat Parquet cho Power BI
+type: python
+# Cac khoi noi tiep nhau vi DuckDB chi cho mot tien trinh ghi tai mot thoi diem
+blocks:
+- name: dung_olap
+  uuid: dung_olap
+  type: dbt
+  language: yaml
+  executor_type: local_python
+  configuration:
+    dbt_project_name: dbt/taxi
+    dbt:
+      command: run
+  upstream_blocks: []
+  downstream_blocks:
+  - kiem_thu_olap
+- name: kiem_thu_olap
+  uuid: kiem_thu_olap
+  type: dbt
+  language: yaml
+  executor_type: local_python
+  configuration:
+    dbt_project_name: dbt/taxi
+    dbt:
+      command: test
+  upstream_blocks:
+  - dung_olap
+  downstream_blocks:
+  - xuat_parquet
+- name: xuat_parquet
+  uuid: xuat_parquet
+  type: data_exporter
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks:
+  - kiem_thu_olap
+  downstream_blocks: []

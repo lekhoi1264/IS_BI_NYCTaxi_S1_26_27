@@ -46,8 +46,6 @@ outputs/
 # Bao cao quan ly rieng
 07_Project.pdf
 *.docx
-Data_Profiling.ipynb
-Check_Staging.ipynb
 
 # ===== File rac cua Windows / Office / VS Code =====
 ~$*

@@ -30,10 +30,11 @@ Kích hoạt môi trường trước: `C:\venvs\bi\Scripts\Activate.ps1`
 | `python run.py stage --months 2023-01` | Nạp stage không qua Mage; dùng `all` cho cả 24 tháng |
 | `python run.py dds` | Nạp Stage → DDS và kiểm thử, chỉ xử lý các tháng mới |
 | `python run.py dds --full-refresh` | Dựng lại toàn bộ Fact, cần khi đổi luật hoặc đổi file trong `seeds/` |
+| `python run.py olap` | Dựng bảng tổng hợp, cube và xuất Parquet cho Power BI |
 | `python run.py dbt test` | Chạy riêng kiểm thử dbt |
 | `python run.py status` | Xem trạng thái nạp từng nguồn |
 
-Trong Mage, chạy lần lượt `p01_nap_stage` rồi `p02_nap_dds`. Pipeline `p01_nap_stage` có hai biến: `months` (`2023-01`, `2023-01,2023-02` hoặc `all`)
+Trong Mage, chạy lần lượt `p01_nap_stage`, `p02_nap_dds` rồi `p03_olap`. Pipeline `p01_nap_stage` có hai biến: `months` (`2023-01`, `2023-01,2023-02` hoặc `all`)
 và `force` (`true` để nạp lại dù file không đổi).
 
 ## Cấu trúc
@@ -44,13 +45,15 @@ run.py                     lệnh chạy chung
 data/ref/                  Taxi Zone Lookup, Shapefile, Data Dictionary
 mage_taxi/
   utils/                   cấu hình, khởi tạo kho, nạp stage
-  data_loaders/, custom/   các khối của pipeline
-  pipelines/               p01_nap_stage: Source -> Stage; p02_nap_dds: Stage -> DDS
+  data_loaders/, custom/, data_exporters/   các khối của pipeline
+  pipelines/               p01_nap_stage: Source -> Stage; p02_nap_dds: Stage -> DDS;
+                           p03_olap: DDS -> OLAP và xuất Parquet cho Power BI
   dbts/                    lệnh chọn model của các khối dbt
   dbt/taxi/
     seeds/                 danh mục Vendor, Payment, Rate code, nhóm khách, nhóm quãng đường, ngày lễ
     models/staging/        months_to_load (tháng cần nạp), trips_reject (dòng bị loại)
     models/dds/            9 Dim và fact_trip
+    models/olap/           5 bảng tổng hợp và cube_trip
     models/etl/            dds_reconciliation (đối soát Stage = Fact + Reject)
     tests/                 kiểm thử nghiệp vụ
 ```
@@ -62,7 +65,10 @@ mage_taxi/
 | `etl` | `metadata` (trạng thái, LSET, CET từng nguồn), `load_log` (lịch sử nạp), `dds_load` (tháng đã vào Fact), `dds_reconciliation` (đối soát) |
 | `stage` | `trips_raw`, `zone_lookup`, `zone_shape`, `trips_reject`, các bảng `seed_*` |
 | `dds` | `fact_trip` và 9 bảng `dim_*` |
-| `olap` | Cube và bảng tổng hợp |
+| `olap` | `agg_trip_daily`, `agg_pickup_hourly`, `agg_dropoff_hourly`, `agg_route_monthly`, `agg_trip_segment`, `cube_trip` |
+
+Truy vấn trả lời Q1–Q14 và 5 phép OLAP: `truy_van_olap.ipynb`.
+File Parquet cho Power BI nằm trong `BI_HOME/export` (mặc định `C:/bi_taxi/export`), không push lên GitHub.
 
 ## Lỗi thường gặp
 

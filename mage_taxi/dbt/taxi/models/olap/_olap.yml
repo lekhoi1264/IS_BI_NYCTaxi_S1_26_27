@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: agg_trip_daily
+    description: Ngày đón x zone đón x vendor x thanh toán x biểu giá
+  - name: agg_pickup_hourly
+    description: Ngày và giờ đón x zone đón x vendor
+  - name: agg_dropoff_hourly
+    description: Ngày và giờ trả x zone trả
+  - name: agg_route_monthly
+    description: Tháng x zone đón x zone trả (tuyến đường)
+  - name: agg_trip_segment
+    description: Tháng x zone đón x vendor x thanh toán x biểu giá x nhóm khách x nhóm quãng đường
+  - name: cube_trip
+    description: Cube năm-quý-tháng-ngày x borough x vendor x thanh toán x khung giờ, có sẵn mọi mức tổng
+    columns:
+      - name: date_level
+        tests:
+          - accepted_values: {arguments: {values: [All, Year, Quarter, Month, Day]}}

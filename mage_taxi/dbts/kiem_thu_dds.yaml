@@ -1,1 +1,1 @@
---exclude source:stage
+--exclude source:stage path:models/olap

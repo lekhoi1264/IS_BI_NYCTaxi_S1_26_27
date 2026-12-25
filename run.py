@@ -3,6 +3,7 @@
     python run.py mage                      Mở giao diện Mage tại http://localhost:6789
     python run.py stage --months 2023-01    Nạp stage không qua Mage (một tháng, nhiều tháng hoặc all)
     python run.py dds                       Nạp Stage -> DDS (chỉ các tháng mới) và kiểm thử
+    python run.py olap                      Dựng bảng tổng hợp, cube và xuất Parquet cho Power BI
     python run.py dbt test                  Chạy một lệnh dbt bất kỳ
     python run.py status                    Xem trạng thái các nguồn đã nạp
 """
@@ -47,6 +48,7 @@ def main() -> int:
     f = sub.add_parser("dds")
     f.add_argument("--full-refresh", action="store_true",
                    help="dựng lại toàn bộ Fact, cần khi đổi luật hoặc đổi ranh giới nhóm trong Dim")
+    sub.add_parser("olap")
     sub.add_parser("status")
     d = sub.add_parser("dbt")
     d.add_argument("args", nargs=argparse.REMAINDER)
@@ -57,11 +59,20 @@ def main() -> int:
         warehouse.init_warehouse()
     if a.cmd == "mage":
         return subprocess.call([tool("mage"), "start", "mage_taxi", "--port", a.port], cwd=ROOT)
-    if a.cmd in ("dbt", "dds"):
-        args = a.args if a.cmd == "dbt" else [
-            "build", "--exclude", "source:stage", *(["--full-refresh"] if a.full_refresh else [])]
-        return subprocess.call([tool("dbt"), *args, "--profiles-dir", "."],
+    if a.cmd in ("dbt", "dds", "olap"):
+        if a.cmd == "dbt":
+            args = a.args
+        elif a.cmd == "dds":
+            args = ["build", "--exclude", "source:stage", "path:models/olap",
+                    *(["--full-refresh"] if a.full_refresh else [])]
+        else:
+            args = ["build", "--select", "path:models/olap"]
+        code = subprocess.call([tool("dbt"), *args, "--profiles-dir", "."],
                                cwd=ROOT / "mage_taxi" / "dbt" / "taxi")
+        if code == 0 and a.cmd == "olap":
+            from mage_taxi.utils.export_parquet import export_all
+            export_all()
+        return code
     if a.cmd == "stage":
         print("Kho:", config.WAREHOUSE)
         load_stage.load_zones(a.force)
