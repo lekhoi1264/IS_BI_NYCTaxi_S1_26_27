@@ -1,0 +1,60 @@
+name: p01_nap_stage
+uuid: p01_nap_stage
+description: Source -> Stage. Nap file Parquet, zone lookup, shapefile; doi soat va kiem thu
+type: python
+variables:
+  months: '2023-01'
+  force: false
+# Cac khoi noi tiep nhau vi DuckDB chi cho mot tien trinh ghi tai mot thoi diem
+blocks:
+- name: khoi_tao_kho
+  uuid: khoi_tao_kho
+  type: data_loader
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks: []
+  downstream_blocks:
+  - nap_zone
+- name: nap_zone
+  uuid: nap_zone
+  type: data_loader
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks:
+  - khoi_tao_kho
+  downstream_blocks:
+  - nap_chuyen_di
+- name: nap_chuyen_di
+  uuid: nap_chuyen_di
+  type: data_loader
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks:
+  - nap_zone
+  downstream_blocks:
+  - doi_soat_stage
+- name: doi_soat_stage
+  uuid: doi_soat_stage
+  type: custom
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks:
+  - nap_chuyen_di
+  downstream_blocks:
+  - kiem_thu_stage
+- name: kiem_thu_stage
+  uuid: kiem_thu_stage
+  type: dbt
+  language: yaml
+  executor_type: local_python
+  configuration:
+    dbt_project_name: dbt/taxi
+    dbt:
+      command: test
+  upstream_blocks:
+  - doi_soat_stage
+  downstream_blocks: []

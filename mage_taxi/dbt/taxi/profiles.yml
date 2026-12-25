@@ -1,0 +1,12 @@
+taxi:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('BI_WAREHOUSE') }}"
+      schema: main
+      threads: 1
+      settings:
+        memory_limit: "{{ env_var('BI_MEMORY_LIMIT', '8GB') }}"
+        temp_directory: "{{ env_var('BI_TMP_DIR') }}"
+        preserve_insertion_order: false

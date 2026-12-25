@@ -1,0 +1,4 @@
+version: 0.1.1
+default:
+  DUCKDB_DATABASE: "{{ env_var('BI_WAREHOUSE') }}"
+  DUCKDB_SCHEMA: main

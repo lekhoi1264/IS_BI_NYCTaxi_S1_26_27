@@ -1,0 +1,22 @@
+name: taxi
+version: '1.0.0'
+config-version: 2
+profile: taxi
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: ["target"]
+
+models:
+  taxi:
+    staging:
+      +schema: stage
+      +materialized: view
+    dds:
+      +schema: dds
+      +materialized: table
+    olap:
+      +schema: olap
+      +materialized: table

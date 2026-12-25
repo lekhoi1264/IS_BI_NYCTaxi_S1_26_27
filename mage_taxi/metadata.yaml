@@ -1,0 +1,8 @@
+project_type: standalone
+variables_dir: ~/.mage_data
+variables_retention_period: '7d'
+help_improve_mage: false
+notification_config:
+  alert_on:
+  - trigger_failure
+project_uuid: f36fe6fe2e0043a2b41c6866d8ba234f

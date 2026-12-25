@@ -207,3 +207,6 @@ widgetsnbextension==4.0.16
 wrapt==2.5.2
 yarl==1.25.1
 zipp==4.1.2
+pyproj==3.7.2
+pyshp==3.2.0
+shapely==2.2.0
