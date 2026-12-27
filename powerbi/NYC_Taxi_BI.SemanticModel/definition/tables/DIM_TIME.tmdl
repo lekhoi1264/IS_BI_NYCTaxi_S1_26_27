@@ -1,0 +1,50 @@
+/// Giờ trong ngày và khung giờ (QU9)
+table DIM_TIME
+	lineageTag: 41269b33-468d-5aa7-9895-411a0cba867b
+
+	column time_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 36a91c76-a718-58ef-9aa5-a70573bb4b4f
+		summarizeBy: none
+		sourceColumn: time_key
+
+	column hour_of_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 36cc0ebf-7c9c-5b66-aa49-fac4e59990ac
+		summarizeBy: none
+		sourceColumn: hour_of_day
+
+	column hour_label
+		dataType: string
+		lineageTag: 312b3858-e688-5fa4-880e-708b7b6c81ad
+		summarizeBy: none
+		sourceColumn: hour_label
+		sortByColumn: time_key
+
+	column time_period
+		dataType: string
+		lineageTag: 757f1619-0625-5299-82bd-3a2de86d0f16
+		summarizeBy: none
+		sourceColumn: time_period
+		sortByColumn: time_period_order
+
+	column time_period_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d6f63ca5-a025-5d66-b873-3e9b1cc07b49
+		summarizeBy: none
+		sourceColumn: time_period_order
+
+	partition DIM_TIME = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_time.parquet"))
+				in
+				    Source
+

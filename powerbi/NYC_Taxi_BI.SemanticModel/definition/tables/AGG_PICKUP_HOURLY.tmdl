@@ -1,0 +1,93 @@
+/// Ngày, giờ đón x zone đón x vendor
+table AGG_PICKUP_HOURLY
+	lineageTag: 88b3699b-ec47-5d39-83ba-3d93a89d8f07
+
+	column pickup_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4f61f59b-fc02-5931-a200-eb25574073a1
+		summarizeBy: none
+		sourceColumn: pickup_date_key
+
+	column pickup_time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5210b9c-375b-584b-b48e-0e69f6f7b9f1
+		summarizeBy: none
+		sourceColumn: pickup_time_key
+
+	column pickup_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a7897d63-d50c-57e2-97f2-6db5176b0fb2
+		summarizeBy: none
+		sourceColumn: pickup_location_key
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dce2ecfa-9979-5b9b-b084-d79a3f17f947
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+	column trip_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1040e87b-9b68-50c5-8d31-0bfb76205c48
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column total_amount
+		dataType: double
+		isHidden
+		lineageTag: bd2669fd-9270-5b60-b0f2-b0339fd2228d
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valid_trip_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5fe11348-11f7-5e1c-90e6-a05785dbe06b
+		summarizeBy: none
+		sourceColumn: valid_trip_count
+
+	column valid_distance
+		dataType: double
+		isHidden
+		lineageTag: 936d9a06-a597-5589-b428-41222c13b20e
+		summarizeBy: sum
+		sourceColumn: valid_distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valid_duration_min
+		dataType: double
+		isHidden
+		lineageTag: a1e66302-30a4-5164-916d-f70b93ff8368
+		summarizeBy: sum
+		sourceColumn: valid_duration_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AGG_PICKUP_HOURLY = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\agg_pickup_hourly.parquet"))
+				in
+				    Source
+

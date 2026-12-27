@@ -1,0 +1,54 @@
+/// Nhóm quãng đường (QU8)
+table DIM_DISTANCE_BAND
+	lineageTag: d533d41a-2327-51df-8cfb-ca6a82b88c00
+
+	column distance_band_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 2168ab60-6a65-5f46-9189-ecc74567e4b1
+		summarizeBy: none
+		sourceColumn: distance_band_key
+
+	column band_name
+		dataType: string
+		lineageTag: 9fdd993c-7dc4-5e37-a42f-571cce452e1f
+		summarizeBy: none
+		sourceColumn: band_name
+		sortByColumn: sort_order
+
+	column min_miles
+		dataType: double
+		isHidden
+		lineageTag: 5a7239ae-4d33-5726-88ba-5788acf8fbf7
+		summarizeBy: none
+		sourceColumn: min_miles
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_miles
+		dataType: double
+		isHidden
+		lineageTag: 7ba2f9e5-989c-5522-b5a0-44ac62ccd518
+		summarizeBy: none
+		sourceColumn: max_miles
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd92497d-a5ab-58b3-bb0a-45ef13167d32
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition DIM_DISTANCE_BAND = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_distance_band.parquet"))
+				in
+				    Source
+

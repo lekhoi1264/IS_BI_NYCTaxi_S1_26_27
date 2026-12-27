@@ -43,6 +43,7 @@ và `force` (`true` để nạp lại dù file không đổi).
 run.py                     lệnh chạy chung
 .env.example               cấu hình mẫu
 data/ref/                  Taxi Zone Lookup, Shapefile, Data Dictionary
+powerbi/                   mô hình dữ liệu và 6 trang báo cáo (định dạng PBIP)
 mage_taxi/
   utils/                   cấu hình, khởi tạo kho, nạp stage
   data_loaders/, custom/, data_exporters/   các khối của pipeline
@@ -58,6 +59,14 @@ mage_taxi/
     tests/                 kiểm thử nghiệp vụ
 ```
 
+## Power BI
+
+1. Chạy `p03_olap` (hoặc `python run.py olap`) để có file Parquet trong `C:/bi_taxi/export`.
+2. Mở `powerbi/NYC_Taxi_BI.pbip` bằng Power BI Desktop, bấm **Refresh**.
+3. Kho đặt ở chỗ khác: **Transform data → Edit parameters**, sửa `ThuMucParquet`.
+
+Bản đồ zone: `powerbi/nyc_taxi_zones.topo.json` (tạo từ Taxi Zones Shapefile, đổi sang WGS84).
+
 ## Các schema trong kho
 
 | Schema | Nội dung |
@@ -67,7 +76,7 @@ mage_taxi/
 | `dds` | `fact_trip` và 9 bảng `dim_*` |
 | `olap` | `agg_trip_daily`, `agg_pickup_hourly`, `agg_dropoff_hourly`, `agg_route_monthly`, `agg_trip_segment`, `cube_trip` |
 
-Truy vấn trả lời Q1–Q14 và 5 phép OLAP: `truy_van_olap.ipynb`.
+Truy vấn trả lời Q1–Q14 và 5 phép OLAP: `notebooks/OLAP_Queries.ipynb`.
 File Parquet cho Power BI nằm trong `BI_HOME/export` (mặc định `C:/bi_taxi/export`), không push lên GitHub.
 
 ## Lỗi thường gặp

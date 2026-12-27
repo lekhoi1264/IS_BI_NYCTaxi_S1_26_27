@@ -1,0 +1,195 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b2029ef88bfc754e2818",
+  "position": {
+    "x": 16,
+    "y": 86,
+    "z": 3000,
+    "height": 82,
+    "width": 1248,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CHI_SO"
+                    }
+                  },
+                  "Property": "Doanh thu"
+                }
+              },
+              "queryRef": "CHI_SO.Doanh thu",
+              "nativeQueryRef": "Doanh thu",
+              "format": "0.00"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CHI_SO"
+                    }
+                  },
+                  "Property": "Số chuyến"
+                }
+              },
+              "queryRef": "CHI_SO.Số chuyến",
+              "nativeQueryRef": "Số chuyến"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CHI_SO"
+                    }
+                  },
+                  "Property": "Số hành khách"
+                }
+              },
+              "queryRef": "CHI_SO.Số hành khách",
+              "nativeQueryRef": "Số hành khách"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CHI_SO"
+                    }
+                  },
+                  "Property": "Doanh thu mỗi chuyến"
+                }
+              },
+              "queryRef": "CHI_SO.Doanh thu mỗi chuyến",
+              "nativeQueryRef": "Doanh thu mỗi chuyến"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CHI_SO"
+                    }
+                  },
+                  "Property": "Doanh thu YoY"
+                }
+              },
+              "queryRef": "CHI_SO.Doanh thu YoY",
+              "nativeQueryRef": "Doanh thu YoY",
+              "displayName": "Doanh thu so với năm trước"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CHI_SO"
+                    }
+                  },
+                  "Property": "Số chuyến YoY"
+                }
+              },
+              "queryRef": "CHI_SO.Số chuyến YoY",
+              "nativeQueryRef": "Số chuyến YoY",
+              "displayName": "Số chuyến so với năm trước"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#191919'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#666666'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Các chỉ số chính'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

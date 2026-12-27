@@ -1,0 +1,15 @@
+/// Số tuyến muốn xem (Q7)
+table TOP_N
+	lineageTag: ad422097-5a27-51fa-aabd-26632bfb185e
+
+	column n
+		formatString: 0
+		lineageTag: da16241a-4f58-51e8-ac91-02839520a820
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [n]
+
+	partition TOP_N = calculated
+		mode: import
+		source = DATATABLE ( "n", INTEGER, { { 5 }, { 10 }, { 15 }, { 20 } } )
+

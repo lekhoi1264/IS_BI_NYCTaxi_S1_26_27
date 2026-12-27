@@ -1,0 +1,385 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c0f5e96847cab2fe4418",
+  "position": {
+    "x": 800,
+    "y": 384,
+    "z": 7000,
+    "height": 320,
+    "width": 464,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_PASSENGER_GROUP"
+                    }
+                  },
+                  "Property": "group_name"
+                }
+              },
+              "queryRef": "DIM_PASSENGER_GROUP.group_name",
+              "nativeQueryRef": "group_name",
+              "active": true,
+              "displayName": "Nhóm"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_RATE_CODE"
+                    }
+                  },
+                  "Property": "rate_code_name"
+                }
+              },
+              "queryRef": "DIM_RATE_CODE.rate_code_name",
+              "nativeQueryRef": "rate_code_name",
+              "active": true,
+              "displayName": "Biểu giá"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_DISTANCE_BAND"
+                    }
+                  },
+                  "Property": "band_name"
+                }
+              },
+              "queryRef": "DIM_DISTANCE_BAND.band_name",
+              "nativeQueryRef": "band_name",
+              "active": false,
+              "displayName": "Quãng đường"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CHI_SO"
+                    }
+                  },
+                  "Property": "Số chuyến theo nhóm"
+                }
+              },
+              "queryRef": "CHI_SO.Số chuyến theo nhóm",
+              "nativeQueryRef": "Số chuyến theo nhóm",
+              "displayName": "Số chuyến"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CHI_SO"
+                  }
+                },
+                "Property": "Số chuyến theo nhóm"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "DIM_RATE_CODE.rate_code_name"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DIM_RATE_CODE"
+                    }
+                  },
+                  "Property": "rate_code_name"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "DIM_DISTANCE_BAND.band_name"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120.39174778457408D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DIM_RATE_CODE.rate_code_name"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q5. Nhóm khách theo biểu giá'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Khoan xuống quãng đường'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#666666'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Q5. Nhóm khách theo biểu giá'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "82b64177ae12a3a7d7c4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_PASSENGER_GROUP"
+              }
+            },
+            "Property": "group_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "4fd58f28974e110ca6d3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_RATE_CODE"
+              }
+            },
+            "Property": "rate_code_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "61966fd77b5ea4175e02",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DIM_DISTANCE_BAND"
+              }
+            },
+            "Property": "band_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e75332e662722cea9630",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CHI_SO"
+              }
+            },
+            "Property": "Số chuyến theo nhóm"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

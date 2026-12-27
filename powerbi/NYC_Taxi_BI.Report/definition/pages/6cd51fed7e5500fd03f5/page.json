@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6cd51fed7e5500fd03f5",
+  "displayName": "5. Bản đồ và xu hướng",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "0efacb63a099a692c315",
+      "target": "4e6612659937cdda0aab",
+      "type": "NoFilter"
+    },
+    {
+      "source": "0efacb63a099a692c315",
+      "target": "e1009c52053cb7d5b4e8",
+      "type": "NoFilter"
+    }
+  ]
+}

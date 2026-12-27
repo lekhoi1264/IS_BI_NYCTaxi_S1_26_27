@@ -1,0 +1,268 @@
+/// Tháng x zone đón x vendor x thanh toán x biểu giá x nhóm khách x nhóm quãng đường
+table AGG_TRIP_SEGMENT
+	lineageTag: 9b6bb8c8-6b3c-5706-82a5-22fe1114c7ce
+
+	column month_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac7cd4d2-adc2-58df-9020-2fba771f488c
+		summarizeBy: none
+		sourceColumn: month_date_key
+
+	column pickup_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 42449f6e-42f4-5339-a061-ecba73d617e9
+		summarizeBy: none
+		sourceColumn: pickup_location_key
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a0fca6e-35a8-5106-83ea-4756f7284927
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+	column payment_type_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 333019f5-98d5-510f-bd86-f27a43c40b14
+		summarizeBy: none
+		sourceColumn: payment_type_key
+
+	column rate_code_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6e402874-92e8-5052-a9dd-88ad92ab9156
+		summarizeBy: none
+		sourceColumn: rate_code_key
+
+	column passenger_group_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: accfcfd7-790a-5c6a-9aae-f33c660c6df8
+		summarizeBy: none
+		sourceColumn: passenger_group_key
+
+	column distance_band_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d8166d69-b3cd-5f3c-a3db-5a6a82cda4d7
+		summarizeBy: none
+		sourceColumn: distance_band_key
+
+	column trip_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0334867c-9bdf-55c3-991f-52e7a3ff75fd
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column passenger_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b87a90e-1215-59d3-baeb-2d76b75573e5
+		summarizeBy: none
+		sourceColumn: passenger_count
+
+	column total_amount
+		dataType: double
+		isHidden
+		lineageTag: 88454ab3-bdd6-5970-a1d5-b744e79a3170
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fare_amount
+		dataType: double
+		isHidden
+		lineageTag: b993c439-ed03-5b12-9e98-10e5be7ef45e
+		summarizeBy: sum
+		sourceColumn: fare_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column extra
+		dataType: double
+		isHidden
+		lineageTag: a33b9edc-9bd5-5644-a77c-38c71b179e2d
+		summarizeBy: sum
+		sourceColumn: extra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mta_tax
+		dataType: double
+		isHidden
+		lineageTag: 6276c590-cd0e-5932-be16-ec6ac71e6ca8
+		summarizeBy: sum
+		sourceColumn: mta_tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tip_amount
+		dataType: double
+		isHidden
+		lineageTag: 5b6c8e85-a7af-50dc-873c-699d08c10def
+		summarizeBy: sum
+		sourceColumn: tip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tolls_amount
+		dataType: double
+		isHidden
+		lineageTag: ae200e6d-7f8c-5ba3-8aea-fa7ce85cbd4a
+		summarizeBy: sum
+		sourceColumn: tolls_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column improvement_surcharge
+		dataType: double
+		isHidden
+		lineageTag: 1ff0a9ad-2964-5dd0-a62f-fff90e3a158d
+		summarizeBy: sum
+		sourceColumn: improvement_surcharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column congestion_surcharge
+		dataType: double
+		isHidden
+		lineageTag: 14c82be6-7bca-59c1-ad36-9264f0c10da9
+		summarizeBy: sum
+		sourceColumn: congestion_surcharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column airport_fee
+		dataType: double
+		isHidden
+		lineageTag: 4df8e8b5-4ea5-5ce3-9ba1-2f0c57cc661c
+		summarizeBy: sum
+		sourceColumn: airport_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column other_amount
+		dataType: double
+		isHidden
+		lineageTag: e2271006-bc98-599a-9033-471b03741836
+		summarizeBy: sum
+		sourceColumn: other_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column trip_distance
+		dataType: double
+		isHidden
+		lineageTag: a894c227-fb0b-541f-95eb-4f38969e7321
+		summarizeBy: sum
+		sourceColumn: trip_distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column trip_duration_min
+		dataType: double
+		isHidden
+		lineageTag: 7100e6c5-030d-5526-b78b-b3d3abc4a121
+		summarizeBy: sum
+		sourceColumn: trip_duration_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valid_trip_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2bbb0940-62c2-5cae-bd63-eb6ae47ff889
+		summarizeBy: none
+		sourceColumn: valid_trip_count
+
+	column valid_distance
+		dataType: double
+		isHidden
+		lineageTag: 2e4f90fc-7f16-5ffa-83e3-f0ccfe61ac77
+		summarizeBy: sum
+		sourceColumn: valid_distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valid_duration_min
+		dataType: double
+		isHidden
+		lineageTag: 778538e2-7c25-5c32-9b19-507f77e090e4
+		summarizeBy: sum
+		sourceColumn: valid_duration_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column card_tip_amount
+		dataType: double
+		isHidden
+		lineageTag: bd7ca963-887d-52d5-a255-34d48b03b138
+		summarizeBy: sum
+		sourceColumn: card_tip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column card_fare_amount
+		dataType: double
+		isHidden
+		lineageTag: 90c628ed-2ef7-57ce-a55f-015f73dc5991
+		summarizeBy: sum
+		sourceColumn: card_fare_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition AGG_TRIP_SEGMENT = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\agg_trip_segment.parquet"))
+				in
+				    Source
+

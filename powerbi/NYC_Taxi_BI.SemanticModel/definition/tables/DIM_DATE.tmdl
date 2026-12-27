@@ -1,0 +1,141 @@
+/// Ngày, 01/01/2023 - 31/01/2025
+table DIM_DATE
+	lineageTag: 00f757d8-6f8f-5dd1-a652-bd8ca17864b0
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 52983f83-8dd5-50b1-becb-4199981fb680
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: dd/MM/yyyy
+		lineageTag: 00d39e8c-f7cd-5397-a098-cb748ddf2e23
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: d6620986-e28a-5aea-8381-7b747398cad1
+		summarizeBy: none
+		sourceColumn: day_of_month
+
+	column day_of_week_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f57f3896-6d58-5253-a4cc-5ba46428e59d
+		summarizeBy: none
+		sourceColumn: day_of_week_no
+
+	column day_of_week_name
+		dataType: string
+		lineageTag: 2ef11dcc-e2a8-53c5-ae65-95dd4c15a80a
+		summarizeBy: none
+		sourceColumn: day_of_week_name
+		sortByColumn: day_of_week_no
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: f41f216e-b4b3-5c9f-8d08-0ae159970fab
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column month_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1c55f61c-2929-594a-9e5e-305bcbbee35d
+		summarizeBy: none
+		sourceColumn: month_no
+
+	column month_name
+		dataType: string
+		lineageTag: 9378ae8e-a383-5d46-ae12-6aa3ad3b59cc
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_no
+
+	column year_month
+		dataType: string
+		lineageTag: 95024a44-ef17-5eac-91c8-ca3881bbad34
+		summarizeBy: none
+		sourceColumn: year_month
+
+	column month_index
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e8f275aa-5465-5060-b779-bc1d96a5ef87
+		summarizeBy: none
+		sourceColumn: month_index
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 91842dc4-d95a-53b8-bbcf-cccf567b1b2c
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: ad2097d0-07fb-53a8-be93-5a095f9c6ff7
+		summarizeBy: none
+		sourceColumn: year
+
+	column days_in_month
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 903d2c39-e2b1-5d51-a7d7-acf934c21c20
+		summarizeBy: none
+		sourceColumn: days_in_month
+
+	column is_holiday
+		dataType: boolean
+		lineageTag: b587e9f7-d744-57d5-9e0d-449fb82ef059
+		summarizeBy: none
+		sourceColumn: is_holiday
+
+	column holiday_name
+		dataType: string
+		lineageTag: 97ad7fde-7c31-5661-82c1-908c617ee978
+		summarizeBy: none
+		sourceColumn: holiday_name
+
+	hierarchy 'Năm - Quý - Tháng - Ngày'
+		lineageTag: 49ad203e-d90d-58d1-8173-1fecb404b869
+
+		level Năm
+			lineageTag: d4fa5f81-6b51-590d-a3bd-bc0a377cb871
+			column: year
+
+		level Quý
+			lineageTag: 67a43ea4-32e3-555a-b392-2a11146022b8
+			column: quarter
+
+		level Tháng
+			lineageTag: edc2e274-c9a9-56fe-8be9-5fd0eef0c1d3
+			column: year_month
+
+		level Ngày
+			lineageTag: d2dde13f-1de0-590b-9814-bb3d27da5f5f
+			column: full_date
+
+	partition DIM_DATE = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_date.parquet"))
+				in
+				    Source
+

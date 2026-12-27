@@ -52,3 +52,7 @@ outputs/
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Power BI: cache du lieu va cau hinh rieng tung may
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

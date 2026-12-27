@@ -1,0 +1,88 @@
+relationship 4496e9c2-7a92-5f97-bcd5-56e99517485d
+	fromColumn: AGG_TRIP_DAILY.pickup_date_key
+	toColumn: DIM_DATE.date_key
+
+relationship 10dcac55-08bd-5c9e-b596-12f84538657c
+	fromColumn: AGG_PICKUP_HOURLY.pickup_date_key
+	toColumn: DIM_DATE.date_key
+
+relationship 105efa52-b881-5b0a-b5b7-206116d53928
+	fromColumn: AGG_DROPOFF_HOURLY.dropoff_date_key
+	toColumn: DIM_DATE.date_key
+
+relationship 82dbb7e9-6279-5372-a829-fd6bda7b4ccf
+	fromColumn: AGG_ROUTE_MONTHLY.month_date_key
+	toColumn: DIM_DATE.date_key
+
+relationship 9c6c41d8-deed-5d43-b331-9d84afd43bda
+	fromColumn: AGG_TRIP_SEGMENT.month_date_key
+	toColumn: DIM_DATE.date_key
+
+relationship ef3db13f-6c03-5b10-8aa3-df2480303dee
+	fromColumn: AGG_PICKUP_HOURLY.pickup_time_key
+	toColumn: DIM_TIME.time_key
+
+relationship d24954c4-c988-53b6-86cc-23dd9bd77a2d
+	fromColumn: AGG_DROPOFF_HOURLY.dropoff_time_key
+	toColumn: DIM_TIME.time_key
+
+relationship 0d2be5ca-4348-5bd9-8579-d0608117739b
+	fromColumn: AGG_TRIP_DAILY.pickup_location_key
+	toColumn: DIM_LOCATION.location_key
+
+relationship 5dac2a81-1c93-5d06-ae4d-1cad24813255
+	fromColumn: AGG_PICKUP_HOURLY.pickup_location_key
+	toColumn: DIM_LOCATION.location_key
+
+relationship 34c00cae-f6b1-5a53-90f6-1d39f7146bc3
+	fromColumn: AGG_ROUTE_MONTHLY.pickup_location_key
+	toColumn: DIM_LOCATION.location_key
+
+relationship 47afbe8f-c9a7-5d69-88be-7cacc320a022
+	fromColumn: AGG_TRIP_SEGMENT.pickup_location_key
+	toColumn: DIM_LOCATION.location_key
+
+relationship 6adc7159-69d2-5357-97b2-555e7647bb71
+	fromColumn: AGG_DROPOFF_HOURLY.dropoff_location_key
+	toColumn: DIM_LOCATION.location_key
+
+relationship 0200dc5c-4206-57f1-8317-2724ecdfc041
+	fromColumn: AGG_ROUTE_MONTHLY.dropoff_location_key
+	toColumn: DIM_DROPOFF_LOCATION.dropoff_location_key
+
+relationship f4be8a61-3f16-516d-b775-fe8bf3fbff8a
+	fromColumn: AGG_TRIP_DAILY.vendor_key
+	toColumn: DIM_VENDOR.vendor_key
+
+relationship 0d9c6739-7932-56e8-a207-537423275f9e
+	fromColumn: AGG_PICKUP_HOURLY.vendor_key
+	toColumn: DIM_VENDOR.vendor_key
+
+relationship 17033445-d91a-5c1c-a151-e6cd86857a41
+	fromColumn: AGG_TRIP_SEGMENT.vendor_key
+	toColumn: DIM_VENDOR.vendor_key
+
+relationship 37e5d9ec-b7da-5f94-a92d-0788144ee99e
+	fromColumn: AGG_TRIP_DAILY.payment_type_key
+	toColumn: DIM_PAYMENT_TYPE.payment_type_key
+
+relationship 66e516aa-7627-5c33-9e3f-89dab47709ec
+	fromColumn: AGG_TRIP_DAILY.rate_code_key
+	toColumn: DIM_RATE_CODE.rate_code_key
+
+relationship ed00278b-1e93-5707-99d1-8219f267493b
+	fromColumn: AGG_TRIP_SEGMENT.payment_type_key
+	toColumn: DIM_PAYMENT_TYPE.payment_type_key
+
+relationship d0176761-4804-5eb3-9a6e-fe47c661995c
+	fromColumn: AGG_TRIP_SEGMENT.rate_code_key
+	toColumn: DIM_RATE_CODE.rate_code_key
+
+relationship 377debbd-094f-571f-a61d-4b5d5e4f0c38
+	fromColumn: AGG_TRIP_SEGMENT.passenger_group_key
+	toColumn: DIM_PASSENGER_GROUP.passenger_group_key
+
+relationship d643d08a-a1de-5c41-a41c-6b8602186122
+	fromColumn: AGG_TRIP_SEGMENT.distance_band_key
+	toColumn: DIM_DISTANCE_BAND.distance_band_key
+

@@ -1,0 +1,91 @@
+/// Tháng x zone đón x zone trả
+table AGG_ROUTE_MONTHLY
+	lineageTag: 7b40d559-426c-53e5-bee6-8027ba494154
+
+	column month_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f1051b26-a862-58bb-b241-8d4a5b5e24b2
+		summarizeBy: none
+		sourceColumn: month_date_key
+
+	column pickup_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c28d6c20-ca4c-523d-b534-3f630ff827f3
+		summarizeBy: none
+		sourceColumn: pickup_location_key
+
+	column dropoff_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ecbeb0f8-8536-516a-af0b-4d973ea75387
+		summarizeBy: none
+		sourceColumn: dropoff_location_key
+
+	column trip_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 62022337-daf6-5a16-9b85-5fff8323ab71
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	column total_amount
+		dataType: double
+		isHidden
+		lineageTag: 9bd21314-6ae9-5e09-a6b9-3d31b5046b93
+		summarizeBy: sum
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valid_trip_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 372b0b77-812c-5c53-a495-fddb1257bfbd
+		summarizeBy: none
+		sourceColumn: valid_trip_count
+
+	column valid_distance
+		dataType: double
+		isHidden
+		lineageTag: 0401cd4a-62b8-5968-92c3-6f69f9c26c1e
+		summarizeBy: sum
+		sourceColumn: valid_distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valid_duration_min
+		dataType: double
+		isHidden
+		lineageTag: 0a4415c8-0d62-52db-a730-e159e173688f
+		summarizeBy: sum
+		sourceColumn: valid_duration_min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column route_name
+		dataType: string
+		lineageTag: 61373199-7ed3-5dc8-a5d5-1980b7e27253
+		summarizeBy: none
+		sourceColumn: route_name
+
+	partition AGG_ROUTE_MONTHLY = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\agg_route_monthly.parquet"))
+				in
+				    Source
+

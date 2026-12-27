@@ -1,0 +1,23 @@
+/// Các khoản tạo nên doanh thu mỗi chuyến (Q11)
+table KHOAN_THU
+	lineageTag: 6469dabd-04f7-5cb6-95bd-9af8b8f2f203
+
+	column khoan
+		lineageTag: a5f0ed92-68bb-58cf-9dd8-5ca9f8b7ef0c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [khoan]
+		sortByColumn: thu_tu
+
+	column thu_tu
+		isHidden
+		formatString: 0
+		lineageTag: fbfb16f9-6269-5eb3-8ba1-5dc3c8d0afcb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [thu_tu]
+
+	partition KHOAN_THU = calculated
+		mode: import
+		source = DATATABLE ( "khoan", STRING, "thu_tu", INTEGER, { { "Cước", 1 }, { "Phụ thu", 2 }, { "Thuế MTA", 3 }, { "Tip (thẻ)", 4 }, { "Phí cầu đường", 5 }, { "Phụ phí cải thiện", 6 }, { "Phụ phí ùn tắc", 7 }, { "Phí sân bay", 8 }, { "Chênh lệch khác", 9 } } )
+

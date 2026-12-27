@@ -1,0 +1,356 @@
+/// Nơi chứa mọi công thức DAX
+table CHI_SO
+	lineageTag: d6773641-23b8-50a2-acd1-f8790b51d2a0
+
+	/// Doanh thu ròng, tổng total_amount (QU1), USD
+	measure 'Doanh thu' = SUM ( AGG_TRIP_DAILY[total_amount] )
+		formatString: #,0
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 0c8774de-261d-5325-9d6e-cbfca71e4b03
+
+	/// Không tính bản ghi điều chỉnh (QU2)
+	measure 'Số chuyến' = SUM ( AGG_TRIP_DAILY[trip_count] )
+		formatString: #,0
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 297ebd69-59f3-564b-86b7-983723484a97
+
+	/// Chỉ cộng chuyến có số khách từ 1 đến 6 (QU7)
+	measure 'Số hành khách' = SUM ( AGG_TRIP_DAILY[passenger_count] )
+		formatString: #,0
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 761cf60b-40eb-5b33-8053-6fd78b0d5845
+
+	measure 'Doanh thu mỗi chuyến' = DIVIDE ( [Doanh thu], [Số chuyến] )
+		formatString: #,0.00
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 2e8569e1-f6f6-53f1-9a0c-77edb89f5af5
+
+	/// Chỉ tính chuyến hợp lệ (QU10)
+	measure 'Quãng đường TB (dặm)' = DIVIDE ( SUM ( AGG_TRIP_DAILY[valid_distance] ), SUM ( AGG_TRIP_DAILY[valid_trip_count] ) )
+		formatString: #,0.00
+		displayFolder: 1. Chỉ số chung
+		lineageTag: beea5463-a209-5b18-8138-2abc1b6c6380
+
+	/// Chỉ tính chuyến hợp lệ (QU10)
+	measure 'Thời lượng TB (phút)' = DIVIDE ( SUM ( AGG_TRIP_DAILY[valid_duration_min] ), SUM ( AGG_TRIP_DAILY[valid_trip_count] ) )
+		formatString: #,0.0
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 5eab2fb8-9a9b-56c8-b2c5-8fda55255797
+
+	/// Tổng quãng đường / tổng thời gian (QU10)
+	measure 'Tốc độ TB (mph)' = DIVIDE ( SUM ( AGG_TRIP_DAILY[valid_distance] ), SUM ( AGG_TRIP_DAILY[valid_duration_min] ) / 60 )
+		formatString: #,0.0
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 27133f7a-8f03-5b46-98aa-8120e7440a6c
+
+	/// Chỉ tính chuyến trả thẻ có cước > 0 (QU11)
+	measure 'Tỷ lệ tip' = DIVIDE ( SUM ( AGG_TRIP_DAILY[card_tip_amount] ), SUM ( AGG_TRIP_DAILY[card_fare_amount] ) )
+		formatString: 0.0%
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 951c3f14-fd4d-5724-b9a1-7a097be27fa9
+
+	measure 'Số ngày' = CALCULATE ( COUNTROWS ( DIM_DATE ), KEEPFILTERS ( DIM_DATE[full_date] <= DATE ( 2024, 12, 31 ) ) )
+		formatString: #,0
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 25d397bc-ef1d-533f-a0b0-0fb4a1043733
+
+	measure 'Số chuyến mỗi ngày' = DIVIDE ( [Số chuyến], [Số ngày] )
+		formatString: #,0
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 91e19cf7-4b4b-5007-b716-480286261b81
+
+	measure 'Doanh thu mỗi ngày' = DIVIDE ( [Doanh thu], [Số ngày] )
+		formatString: #,0
+		displayFolder: 1. Chỉ số chung
+		lineageTag: 226592ae-d8de-5cdb-973c-47b8c4b25fae
+
+	measure 'Doanh thu tháng trước' =
+			IF (
+			    HASONEVALUE ( DIM_DATE[month_index] ),
+			    CALCULATE ( [Doanh thu], PARALLELPERIOD ( DIM_DATE[full_date], -1, MONTH ) )
+			)
+		formatString: #,0
+		displayFolder: 2. So sánh kỳ (Q12)
+		lineageTag: 84b42bdb-09b6-5415-be24-f6dbd67e8bad
+
+	/// So với tháng liền trước
+	measure 'Doanh thu MoM' =
+			VAR truoc = [Doanh thu tháng trước]
+			RETURN
+			    IF ( NOT ISBLANK ( truoc ) && NOT ISBLANK ( [Doanh thu] ), DIVIDE ( [Doanh thu] - truoc, truoc ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. So sánh kỳ (Q12)
+		lineageTag: 81125b27-7280-564e-ba38-072c76ba7a97
+
+	/// So với cùng kỳ năm trước. Chọn nhiều năm thì lấy năm gần nhất. So đúng các tháng đang chọn, kể cả tháng không liền nhau
+	measure 'Doanh thu YoY' =
+			VAR nam = MAX ( DIM_DATE[year] )
+			VAR nay = CALCULATE ( [Doanh thu], KEEPFILTERS ( DIM_DATE[year] = nam ) )
+			VAR thang = CALCULATETABLE ( VALUES ( DIM_DATE[month_no] ), KEEPFILTERS ( DIM_DATE[year] = nam ) )
+			VAR truoc =
+			    CALCULATE ( [Doanh thu], REMOVEFILTERS ( DIM_DATE ), DIM_DATE[year] = nam - 1, thang )
+			RETURN
+			    IF ( NOT ISBLANK ( truoc ) && NOT ISBLANK ( nay ), DIVIDE ( nay - truoc, truoc ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. So sánh kỳ (Q12)
+		lineageTag: 0792305d-f28f-5551-a07f-868e5691ba1c
+
+	measure 'Số chuyến tháng trước' =
+			IF (
+			    HASONEVALUE ( DIM_DATE[month_index] ),
+			    CALCULATE ( [Số chuyến], PARALLELPERIOD ( DIM_DATE[full_date], -1, MONTH ) )
+			)
+		formatString: #,0
+		displayFolder: 2. So sánh kỳ (Q12)
+		lineageTag: 31d35fca-de67-546e-b7a4-425dfc88c7ce
+
+	/// So với tháng liền trước
+	measure 'Số chuyến MoM' =
+			VAR truoc = [Số chuyến tháng trước]
+			RETURN
+			    IF ( NOT ISBLANK ( truoc ) && NOT ISBLANK ( [Số chuyến] ), DIVIDE ( [Số chuyến] - truoc, truoc ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. So sánh kỳ (Q12)
+		lineageTag: 7d99a948-38e4-54e6-ade0-32a9ea0cb83e
+
+	/// So với cùng kỳ năm trước. Chọn nhiều năm thì lấy năm gần nhất. So đúng các tháng đang chọn, kể cả tháng không liền nhau
+	measure 'Số chuyến YoY' =
+			VAR nam = MAX ( DIM_DATE[year] )
+			VAR nay = CALCULATE ( [Số chuyến], KEEPFILTERS ( DIM_DATE[year] = nam ) )
+			VAR thang = CALCULATETABLE ( VALUES ( DIM_DATE[month_no] ), KEEPFILTERS ( DIM_DATE[year] = nam ) )
+			VAR truoc =
+			    CALCULATE ( [Số chuyến], REMOVEFILTERS ( DIM_DATE ), DIM_DATE[year] = nam - 1, thang )
+			RETURN
+			    IF ( NOT ISBLANK ( truoc ) && NOT ISBLANK ( nay ), DIVIDE ( nay - truoc, truoc ) )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2. So sánh kỳ (Q12)
+		lineageTag: c063e8e4-5401-536d-b914-a27c3542b33d
+
+	/// Theo thời điểm và địa điểm đón
+	measure 'Lượt đón' = SUM ( AGG_PICKUP_HOURLY[trip_count] )
+		formatString: #,0
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: b9febbdc-6a06-5586-ba29-c2f8a9790a33
+
+	/// Theo thời điểm và địa điểm trả
+	measure 'Lượt trả' = SUM ( AGG_DROPOFF_HOURLY[trip_count] )
+		formatString: #,0
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: b33705f2-791a-5df4-97a8-8a188a324d65
+
+	measure 'Lượt đón mỗi ngày' = DIVIDE ( [Lượt đón], [Số ngày] )
+		formatString: #,0
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: fbbe520f-16d1-544b-80df-dbaa933a11c6
+
+	measure 'Lượt trả mỗi ngày' = DIVIDE ( [Lượt trả], [Số ngày] )
+		formatString: #,0
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: 1a619fc0-ba05-57aa-830c-402ff511731a
+
+	/// Giống Doanh thu nhưng lọc được theo giờ
+	measure 'Doanh thu theo giờ' = SUM ( AGG_PICKUP_HOURLY[total_amount] )
+		formatString: #,0
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: f8bfd2f9-c6fe-5d16-bc79-e8cd7c21981f
+
+	measure 'Doanh thu mỗi chuyến theo giờ' = DIVIDE ( [Doanh thu theo giờ], [Lượt đón] )
+		formatString: #,0.00
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: df866fa0-1e65-5b16-acff-83d5857cf162
+
+	measure 'Tốc độ theo giờ (mph)' = DIVIDE ( SUM ( AGG_PICKUP_HOURLY[valid_distance] ), SUM ( AGG_PICKUP_HOURLY[valid_duration_min] ) / 60 )
+		formatString: #,0.0
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: 401d73e4-3334-551d-9f51-fee9398421b1
+
+	/// Dự phòng, bản đồ hiện dùng Màu lượt đón
+	measure 'Lượt đón (thang log)' =
+			VAR n = [Lượt đón]
+			RETURN
+			    IF ( n > 0, LOG10 ( n ) )
+		formatString: 0.0
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: 9a550761-4394-5124-96be-099522ba5073
+
+	/// Dự phòng, bản đồ hiện dùng Màu lượt trả
+	measure 'Lượt trả (thang log)' =
+			VAR n = [Lượt trả]
+			RETURN
+			    IF ( n > 0, LOG10 ( n ) )
+		formatString: 0.0
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: 181300bb-410c-5be8-b746-c0867121b215
+
+	/// Không tính zone 264, 265 vì không phải địa điểm cụ thể
+	measure 'Số chuyến của tuyến' =
+			CALCULATE (
+			    SUM ( AGG_ROUTE_MONTHLY[trip_count] ),
+			    KEEPFILTERS ( DIM_LOCATION[has_geometry] = TRUE () ),
+			    KEEPFILTERS ( NOT DIM_DROPOFF_LOCATION[dropoff_borough] IN { "Unknown", "N/A", "Không xác định" } )
+			)
+		formatString: #,0
+		displayFolder: 4. Tuyến đường và nhóm (Q5, Q7)
+		lineageTag: ac0e016a-e769-5753-b356-1fc015956fd8
+
+	/// Chỉ hiện các tuyến có hạng không quá n
+	measure 'Số chuyến Top N' =
+			VAR n = SELECTEDVALUE ( TOP_N[n], 10 )
+			VAR hang =
+			    RANKX ( ALLSELECTED ( AGG_ROUTE_MONTHLY[route_name] ), [Số chuyến của tuyến],, DESC )
+			RETURN
+			    IF ( hang <= n, [Số chuyến của tuyến] )
+		formatString: #,0
+		displayFolder: 4. Tuyến đường và nhóm (Q5, Q7)
+		lineageTag: 2d5dcf9d-8082-5d9b-a234-97f36bb4e8bc
+
+	/// Dùng khi phân theo nhóm hành khách hoặc nhóm quãng đường
+	measure 'Số chuyến theo nhóm' = SUM ( AGG_TRIP_SEGMENT[trip_count] )
+		formatString: #,0
+		displayFolder: 4. Tuyến đường và nhóm (Q5, Q7)
+		lineageTag: fd42fa16-ab91-5e83-93df-392dde7b97b2
+
+	measure 'Doanh thu tháng 5' = CALCULATE ( [Doanh thu], DIM_DATE[month_no] = 5 )
+		formatString: #,0
+		displayFolder: 5. Phân tích nguyên nhân (Q10, Q11)
+		lineageTag: 522498bb-61a5-5346-a1da-1a806f4d65ce
+
+	measure 'Doanh thu tháng 6' = CALCULATE ( [Doanh thu], DIM_DATE[month_no] = 6 )
+		formatString: #,0
+		displayFolder: 5. Phân tích nguyên nhân (Q10, Q11)
+		lineageTag: da0605b1-ebd9-55fe-ad6c-9f1c36d21eaf
+
+	measure 'Tháng 6 so với tháng 5' = DIVIDE ( [Doanh thu tháng 6] - [Doanh thu tháng 5], [Doanh thu tháng 5] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5. Phân tích nguyên nhân (Q10, Q11)
+		lineageTag: a8717919-cec9-586a-92c9-49fca00932f4
+
+	/// Ba yếu tố cộng lại đúng bằng mức thay đổi doanh thu
+	measure 'Đóng góp vào thay đổi T5-T6' =
+			VAR yt = SELECTEDVALUE ( YEU_TO[thu_tu] )
+			RETURN
+			    SUMX (
+			        VALUES ( DIM_DATE[year] ),
+			        VAR r5 = CALCULATE ( [Doanh thu], DIM_DATE[month_no] = 5 )
+			        VAR r6 = CALCULATE ( [Doanh thu], DIM_DATE[month_no] = 6 )
+			        VAR n5 = CALCULATE ( [Số chuyến], DIM_DATE[month_no] = 5 )
+			        VAR n6 = CALCULATE ( [Số chuyến], DIM_DATE[month_no] = 6 )
+			        VAR tb5 = DIVIDE ( r5, n5 )
+			        VAR tb6 = DIVIDE ( r6, n6 )
+			        VAR ngay5 = 31
+			        VAR ngay6 = 30
+			        RETURN
+			            SWITCH (
+			                yt,
+			                1, ( ngay6 - ngay5 ) * DIVIDE ( n5, ngay5 ) * tb5,
+			                2, ngay6 * ( DIVIDE ( n6, ngay6 ) - DIVIDE ( n5, ngay5 ) ) * tb5,
+			                3, n6 * ( tb6 - tb5 ),
+			                r6 - r5
+			            )
+			    )
+		formatString: +#,0;-#,0;0
+		displayFolder: 5. Phân tích nguyên nhân (Q10, Q11)
+		lineageTag: 0da00023-9f98-5ca3-9bcc-3d95e37d1562
+
+	measure 'Khoản thu mỗi chuyến' =
+			VAR k = SELECTEDVALUE ( KHOAN_THU[thu_tu] )
+			VAR tien =
+			    SWITCH (
+			        k,
+			        1, SUM ( AGG_TRIP_DAILY[fare_amount] ),
+			        2, SUM ( AGG_TRIP_DAILY[extra] ),
+			        3, SUM ( AGG_TRIP_DAILY[mta_tax] ),
+			        4, SUM ( AGG_TRIP_DAILY[tip_amount] ),
+			        5, SUM ( AGG_TRIP_DAILY[tolls_amount] ),
+			        6, SUM ( AGG_TRIP_DAILY[improvement_surcharge] ),
+			        7, SUM ( AGG_TRIP_DAILY[congestion_surcharge] ),
+			        8, SUM ( AGG_TRIP_DAILY[airport_fee] ),
+			        9, SUM ( AGG_TRIP_DAILY[other_amount] ),
+			        SUM ( AGG_TRIP_DAILY[total_amount] )
+			    )
+			RETURN
+			    DIVIDE ( tien, [Số chuyến] )
+		formatString: #,0.00
+		displayFolder: 5. Phân tích nguyên nhân (Q10, Q11)
+		lineageTag: 40c945a3-21ef-529c-9b3b-ae7067aafb37
+
+	/// So với tháng trước, USD mỗi chuyến
+	measure 'Thay đổi khoản thu mỗi chuyến' =
+			IF (
+			    HASONEVALUE ( DIM_DATE[month_index] ),
+			    VAR truoc = CALCULATE ( [Khoản thu mỗi chuyến], PARALLELPERIOD ( DIM_DATE[full_date], -1, MONTH ) )
+			    RETURN
+			        IF ( NOT ISBLANK ( truoc ), [Khoản thu mỗi chuyến] - truoc )
+			)
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: 5. Phân tích nguyên nhân (Q10, Q11)
+		lineageTag: 816853b1-b918-5324-9b18-b851ad6fe6ac
+
+	/// So với tháng trước, dặm
+	measure 'Thay đổi quãng đường TB' =
+			IF (
+			    HASONEVALUE ( DIM_DATE[month_index] ),
+			    VAR truoc = CALCULATE ( [Quãng đường TB (dặm)], PARALLELPERIOD ( DIM_DATE[full_date], -1, MONTH ) )
+			    RETURN
+			        IF ( NOT ISBLANK ( truoc ), [Quãng đường TB (dặm)] - truoc )
+			)
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: 5. Phân tích nguyên nhân (Q10, Q11)
+		lineageTag: 27bda63d-afa5-56d3-be45-c85f3b53d6a8
+
+	/// So với tháng trước, phút
+	measure 'Thay đổi thời lượng TB' =
+			IF (
+			    HASONEVALUE ( DIM_DATE[month_index] ),
+			    VAR truoc = CALCULATE ( [Thời lượng TB (phút)], PARALLELPERIOD ( DIM_DATE[full_date], -1, MONTH ) )
+			    RETURN
+			        IF ( NOT ISBLANK ( truoc ), [Thời lượng TB (phút)] - truoc )
+			)
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: 5. Phân tích nguyên nhân (Q10, Q11)
+		lineageTag: 7b0594dd-670b-519c-95bc-f67fd8d0231c
+
+	/// Màu tô bản đồ Q13 theo lượt đón trung bình mỗi ngày, mỗi bậc gấp 10 lần
+	measure 'Màu lượt đón' =
+			VAR n = [Lượt đón mỗi ngày]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( n ), BLANK (),
+			        n < 1, "#d6e6fa",
+			        n < 10, "#9cc3f2",
+			        n < 100, "#5a9ae6",
+			        n < 1000, "#2467b8",
+			        "#0b3a78"
+			    )
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: 35a2113b-1c29-572f-878a-258ffd64a988
+
+	/// Màu tô bản đồ Q13 theo lượt trả trung bình mỗi ngày, mỗi bậc gấp 10 lần
+	measure 'Màu lượt trả' =
+			VAR n = [Lượt trả mỗi ngày]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( n ), BLANK (),
+			        n < 1, "#d6e6fa",
+			        n < 10, "#9cc3f2",
+			        n < 100, "#5a9ae6",
+			        n < 1000, "#2467b8",
+			        "#0b3a78"
+			    )
+		displayFolder: 3. Theo giờ, đón và trả (Q2, Q4, Q13, Q14)
+		lineageTag: 7d27dc9a-0b22-526f-8878-e1082f444809
+
+	column x
+		isHidden
+		formatString: 0
+		lineageTag: 4e17aa36-1d95-5be5-b451-c1314dcd1af3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [x]
+
+	partition CHI_SO = calculated
+		mode: import
+		source = DATATABLE ( "x", INTEGER, { { 1 } } )
+

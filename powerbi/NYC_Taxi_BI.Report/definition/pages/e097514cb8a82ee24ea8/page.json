@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "e097514cb8a82ee24ea8",
+  "displayName": "6. Phân tích nguyên nhân",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "d3e7b8957258efab0568",
+      "target": "0c180e5ebc88224f5dca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d3e7b8957258efab0568",
+      "target": "3b4a2547b5df83677d32",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d3e7b8957258efab0568",
+      "target": "b17ac5c3c3345b42e0bf",
+      "type": "NoFilter"
+    },
+    {
+      "source": "d3e7b8957258efab0568",
+      "target": "5706b6ee4c783450883d",
+      "type": "NoFilter"
+    }
+  ]
+}

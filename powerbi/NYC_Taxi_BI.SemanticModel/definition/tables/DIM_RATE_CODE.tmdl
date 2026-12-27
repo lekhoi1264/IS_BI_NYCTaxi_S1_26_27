@@ -1,0 +1,40 @@
+/// Loại biểu giá
+table DIM_RATE_CODE
+	lineageTag: 0a2917d1-5476-57e0-aea0-795d6de7ff4d
+
+	column rate_code_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: c09fd398-f59a-563a-8e30-e5860f953234
+		summarizeBy: none
+		sourceColumn: rate_code_key
+
+	column rate_code_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 59b9fa00-435b-5658-a685-5967e7a7c440
+		summarizeBy: none
+		sourceColumn: rate_code_id
+
+	column rate_code_name
+		dataType: string
+		lineageTag: e05dcfbb-86ec-582d-9934-9c66416ed485
+		summarizeBy: none
+		sourceColumn: rate_code_name
+
+	column rate_group
+		dataType: string
+		lineageTag: a9d673e3-214e-5ef0-ae21-0b58e99390a0
+		summarizeBy: none
+		sourceColumn: rate_group
+
+	partition DIM_RATE_CODE = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_rate_code.parquet"))
+				in
+				    Source
+

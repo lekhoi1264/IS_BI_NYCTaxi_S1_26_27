@@ -1,0 +1,46 @@
+/// Hình thức thanh toán
+table DIM_PAYMENT_TYPE
+	lineageTag: 8b357a60-f6b8-5714-b4b3-e85f74cf550f
+
+	column payment_type_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: d2969ae4-f85e-5503-86b6-1f60da3842bf
+		summarizeBy: none
+		sourceColumn: payment_type_key
+
+	column payment_type_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b18ac72-1fab-5fe9-8152-378fc0a54c00
+		summarizeBy: none
+		sourceColumn: payment_type_id
+
+	column payment_name
+		dataType: string
+		lineageTag: 44036f69-f732-5161-b353-39a77fe4a1b9
+		summarizeBy: none
+		sourceColumn: payment_name
+
+	column payment_group
+		dataType: string
+		lineageTag: d1b71131-22eb-5e9a-99ed-551022c5834e
+		summarizeBy: none
+		sourceColumn: payment_group
+
+	column is_card
+		dataType: boolean
+		lineageTag: dfc11d59-78b7-55d5-bd7a-4d01611a84fe
+		summarizeBy: none
+		sourceColumn: is_card
+
+	partition DIM_PAYMENT_TYPE = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_payment_type.parquet"))
+				in
+				    Source
+

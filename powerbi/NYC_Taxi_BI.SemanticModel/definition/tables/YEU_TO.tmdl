@@ -1,0 +1,23 @@
+/// Ba yếu tố tách mức thay đổi doanh thu (Q10)
+table YEU_TO
+	lineageTag: 320f0056-c0ac-5214-b789-d914bda0a6a2
+
+	column yeu_to
+		lineageTag: dc4da3c0-ab42-5aed-bca0-934c346cfffe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [yeu_to]
+		sortByColumn: thu_tu
+
+	column thu_tu
+		isHidden
+		formatString: 0
+		lineageTag: e75e6dbf-35c7-5c30-a8e8-b7d84f895be3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [thu_tu]
+
+	partition YEU_TO = calculated
+		mode: import
+		source = DATATABLE ( "yeu_to", STRING, "thu_tu", INTEGER, { { "Số ngày trong tháng", 1 }, { "Số chuyến mỗi ngày", 2 }, { "Doanh thu mỗi chuyến", 3 } } )
+

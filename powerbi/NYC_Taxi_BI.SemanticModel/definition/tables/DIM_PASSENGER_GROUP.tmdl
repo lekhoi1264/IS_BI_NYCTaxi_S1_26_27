@@ -1,0 +1,52 @@
+/// Nhóm hành khách (QU7)
+table DIM_PASSENGER_GROUP
+	lineageTag: d863401d-661f-5387-8fc5-37805f2b9b39
+
+	column passenger_group_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: ca74fd23-e50c-54c1-a65a-e6e27b5dd85a
+		summarizeBy: none
+		sourceColumn: passenger_group_key
+
+	column group_name
+		dataType: string
+		lineageTag: 905293b5-61da-5adb-8397-1432fcdcadc0
+		summarizeBy: none
+		sourceColumn: group_name
+		sortByColumn: sort_order
+
+	column min_passengers
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d604100b-84f3-5f23-a73f-cd5e3ae4f2ef
+		summarizeBy: none
+		sourceColumn: min_passengers
+
+	column max_passengers
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b3263ebe-6b07-5f43-becd-0d196d5bbf13
+		summarizeBy: none
+		sourceColumn: max_passengers
+
+	column sort_order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1a2e334e-221c-5416-967b-747380e1ca98
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition DIM_PASSENGER_GROUP = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_passenger_group.parquet"))
+				in
+				    Source
+

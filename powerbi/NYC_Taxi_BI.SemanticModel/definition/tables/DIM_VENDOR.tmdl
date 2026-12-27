@@ -1,0 +1,46 @@
+/// Nhà cung cấp TPEP
+table DIM_VENDOR
+	lineageTag: c5108ad9-d8e2-50ec-b06e-fe786d3c8789
+
+	column vendor_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 70cfbff2-c350-59be-89a0-6e93028fed4f
+		summarizeBy: none
+		sourceColumn: vendor_key
+
+	column vendor_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 950daab4-30a4-5edd-81e9-1b3780ea56d5
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	column vendor_name
+		dataType: string
+		lineageTag: 1f772d52-c1b1-5cdf-9c0c-23968595976a
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+	column vendor_short_name
+		dataType: string
+		lineageTag: f52baf51-45f3-5ba0-ba42-e7425addb440
+		summarizeBy: none
+		sourceColumn: vendor_short_name
+
+	column vendor_group
+		dataType: string
+		lineageTag: 3aa29e74-c115-51aa-92ae-38410e5011d5
+		summarizeBy: none
+		sourceColumn: vendor_group
+
+	partition DIM_VENDOR = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_vendor.parquet"))
+				in
+				    Source
+

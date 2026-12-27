@@ -1,0 +1,849 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "chi_so.doanh_thu_yoy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Doanh thu YoY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Doanh thu so với năm trước": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "DT so năm trước": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.số_chuyến_yoy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Số chuyến YoY"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số chuyến so với năm trước": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Chuyến so năm trước": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.số_chuyến_mỗi_ngày": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Số chuyến mỗi ngày"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Chuyến/ngày": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.doanh_thu_mom": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Doanh thu MoM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "DT so tháng trước": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Doanh thu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.số_chuyến_mom": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Số chuyến MoM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Chuyến so tháng trước": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Số chuyến": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.doanh_thu_theo_giờ": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Doanh thu theo giờ"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Doanh thu": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.số_chuyến_top_n": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Số chuyến Top N"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số chuyến": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.doanh_thu_mỗi_chuyến": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Doanh thu mỗi chuyến"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "USD/chuyến": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.quãng_đường_tb_dặm": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Quãng đường TB (dặm)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Dặm TB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.thời_lượng_tb_phút": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Thời lượng TB (phút)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Phút TB": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.tốc_độ_tb_mph": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Tốc độ TB (mph)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mph": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.số_chuyến_theo_nhóm": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Số chuyến theo nhóm"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Số chuyến": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.lượt_đón": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Lượt đón"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lượt đón": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.lượt_trả": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Lượt trả"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lượt trả": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.lượt_đón_mỗi_ngày": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Lượt đón mỗi ngày"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lượt đón": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.lượt_trả_mỗi_ngày": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Lượt trả mỗi ngày"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Lượt trả": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.lượt_trả_thang_log": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Lượt trả (thang log)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mức độ (log)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.lượt_đón_thang_log": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Lượt đón (thang log)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mức độ (log)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.tốc_độ_theo_giờ_mph": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Tốc độ theo giờ (mph)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tốc độ (mph)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.thay_đổi_quãng_đường_tb": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Thay đổi quãng đường TB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Quãng đường TB (dặm)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.thay_đổi_thời_lượng_tb": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Thay đổi thời lượng TB"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Thời lượng TB (phút)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.doanh_thu_tháng_5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Doanh thu tháng 5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tháng 5": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.doanh_thu_tháng_6": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Doanh thu tháng 6"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tháng 6": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.tháng_6_so_với_tháng_5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Tháng 6 so với tháng 5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Thay đổi": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.thay_đổi_khoản_thu_mỗi_chuyến": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Thay đổi khoản thu mỗi chuyến"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Thay đổi (USD/chuyến)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "chi_so.đóng_góp_vào_thay_đổi_t5t6": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "CHI_SO",
+			          "ConceptualProperty": "Đóng góp vào thay đổi T5-T6"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Đóng góp (USD)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_DATE",
+			          "ConceptualProperty": "year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Năm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.quarter": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_DATE",
+			          "ConceptualProperty": "quarter"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Quý": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.year_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_DATE",
+			          "ConceptualProperty": "year_month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tháng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.full_date": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_DATE",
+			          "ConceptualProperty": "full_date"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Ngày": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_date.month_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_DATE",
+			          "ConceptualProperty": "month_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tháng": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_location.borough_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_LOCATION",
+			          "ConceptualProperty": "borough_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Borough": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_location.zone_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_LOCATION",
+			          "ConceptualProperty": "zone_label"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Zone": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_payment_type.payment_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_PAYMENT_TYPE",
+			          "ConceptualProperty": "payment_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Thanh toán": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_vendor.vendor_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_VENDOR",
+			          "ConceptualProperty": "vendor_group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vendor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_rate_code.rate_code_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_RATE_CODE",
+			          "ConceptualProperty": "rate_code_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Biểu giá": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_distance_band.band_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_DISTANCE_BAND",
+			          "ConceptualProperty": "band_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Quãng đường": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_passenger_group.group_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DIM_PASSENGER_GROUP",
+			          "ConceptualProperty": "group_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nhóm": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

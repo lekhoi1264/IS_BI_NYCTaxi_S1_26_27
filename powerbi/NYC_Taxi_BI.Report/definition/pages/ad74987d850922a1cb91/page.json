@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "ad74987d850922a1cb91",
+  "displayName": "1. Tổng quan",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "e46a5ff912bd720a9070",
+    "type": "Default",
+    "parameters": []
+  }
+}

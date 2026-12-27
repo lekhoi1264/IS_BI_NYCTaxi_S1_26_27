@@ -1,0 +1,90 @@
+/// Zone, borough. Điểm đón với bảng theo lượt đón, điểm trả với bảng lượt trả
+table DIM_LOCATION
+	lineageTag: 51056075-3811-56aa-b30e-c06280f9bce9
+
+	column location_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 3cb23d7b-23af-5043-bd78-22ddcbcfb5b7
+		summarizeBy: none
+		sourceColumn: location_key
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e63d9ea-ebe6-506a-bef1-49d5dc62e121
+		summarizeBy: none
+		sourceColumn: location_id
+
+	column zone_name
+		dataType: string
+		lineageTag: c9585726-d561-5c98-83aa-c79244930016
+		summarizeBy: none
+		sourceColumn: zone_name
+
+	column zone_label
+		dataType: string
+		lineageTag: 27cc0be1-f2d5-597c-913c-0f5ad604c09f
+		summarizeBy: none
+		sourceColumn: zone_label
+
+	column borough
+		dataType: string
+		lineageTag: 153969af-1f75-55d6-b1c8-7ba923390a90
+		summarizeBy: none
+		sourceColumn: borough
+
+	column borough_group
+		dataType: string
+		lineageTag: df7eb777-9c79-5e4d-b5b9-810c1a0ea6d6
+		summarizeBy: none
+		sourceColumn: borough_group
+
+	column service_zone
+		dataType: string
+		lineageTag: 83c6f73b-edb7-5662-9c0c-942fe5f38be2
+		summarizeBy: none
+		sourceColumn: service_zone
+
+	column has_geometry
+		dataType: boolean
+		isHidden
+		lineageTag: 5629f624-5108-5477-8570-80b6522456cd
+		summarizeBy: none
+		sourceColumn: has_geometry
+
+	column centroid_lat
+		dataType: double
+		lineageTag: 85960835-82a4-5fa1-ab64-06e2ae43ccc9
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: centroid_lat
+
+	column centroid_lon
+		dataType: double
+		lineageTag: 351aaaba-152b-5a09-a58f-8bdd71c9c124
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: centroid_lon
+
+	hierarchy 'Borough - Zone'
+		lineageTag: 838b8d67-21b7-5108-ba36-6c9b889f7d01
+
+		level Borough
+			lineageTag: 529133e5-bf76-561b-9f3a-eddf4eb9e16c
+			column: borough_group
+
+		level Zone
+			lineageTag: 5fcffe0d-e934-5a23-a5a6-d1269603bbe4
+			column: zone_label
+
+	partition DIM_LOCATION = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_location.parquet"))
+				in
+				    Source
+

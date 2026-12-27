@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5fc1661eaefc2681a61c",
+  "displayName": "2. Borough và vendor",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "a6bc3f86be544631980b",
+      "target": "cc90cf05ca67ba9391f7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "a6bc3f86be544631980b",
+      "target": "447c4714c8da8797f633",
+      "type": "NoFilter"
+    }
+  ]
+}

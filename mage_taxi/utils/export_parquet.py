@@ -20,7 +20,15 @@ TABLES = {
     "agg_trip_daily": "SELECT * FROM olap.agg_trip_daily ORDER BY pickup_date_key, pickup_location_key",
     "agg_pickup_hourly": "SELECT * FROM olap.agg_pickup_hourly ORDER BY pickup_date_key, pickup_time_key",
     "agg_dropoff_hourly": "SELECT * FROM olap.agg_dropoff_hourly ORDER BY dropoff_date_key, dropoff_time_key",
-    "agg_route_monthly": "SELECT * FROM olap.agg_route_monthly ORDER BY month_date_key, pickup_location_key",
+    # Thêm tên tuyến để làm trục biểu đồ. Zone trùng tên (ví dụ Corona) thì ghi kèm mã.
+    "agg_route_monthly": """WITH z AS (
+            SELECT location_key, if(count(*) OVER (PARTITION BY zone_name) = 1, zone_name, zone_label) AS ten
+            FROM dds.dim_location)
+        SELECT a.*, pu.ten || ' → ' || dz.ten AS route_name
+        FROM olap.agg_route_monthly a
+        JOIN z pu ON pu.location_key = a.pickup_location_key
+        JOIN z dz ON dz.location_key = a.dropoff_location_key
+        ORDER BY month_date_key, pickup_location_key""",
     "agg_trip_segment": "SELECT * FROM olap.agg_trip_segment ORDER BY month_date_key, pickup_location_key",
     "cube_trip": "SELECT * FROM olap.cube_trip",
 }

@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "c4a1e0de9f2b3a5d7705",
+  "position": {
+    "x": 16,
+    "y": 424,
+    "z": 20000,
+    "height": 48,
+    "width": 656,
+    "tabOrder": 20000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Lượt mỗi ngày:   ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#666666"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#d6e6fa"
+                    }
+                  },
+                  {
+                    "value": "dưới 1    ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#444444"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#9cc3f2"
+                    }
+                  },
+                  {
+                    "value": "1–10    ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#444444"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#5a9ae6"
+                    }
+                  },
+                  {
+                    "value": "10–100    ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#444444"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#2467b8"
+                    }
+                  },
+                  {
+                    "value": "100–1.000    ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#444444"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#0b3a78"
+                    }
+                  },
+                  {
+                    "value": "trên 1.000    ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#444444"
+                    }
+                  },
+                  {
+                    "value": "■ ",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#d9d9d9"
+                    }
+                  },
+                  {
+                    "value": "không có chuyến",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#444444"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Mỗi bậc màu đậm hơn là nhiều hơn khoảng 10 lần",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#666666"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chú giải màu bản đồ, lượt trung bình mỗi ngày'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

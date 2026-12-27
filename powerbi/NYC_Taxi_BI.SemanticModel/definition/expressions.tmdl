@@ -1,0 +1,6 @@
+/// Thư mục chứa các file Parquet do pipeline p03_olap xuất ra
+expression ThuMucParquet = "C:\bi_taxi\export" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5b96a74a-28f3-51ae-bda1-f566f54c9622
+
+	annotation PBI_ResultType = Text
+

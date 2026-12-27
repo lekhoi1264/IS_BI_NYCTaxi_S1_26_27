@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["ThuMucParquet", "DIM_DATE", "DIM_TIME", "DIM_LOCATION", "DIM_DROPOFF_LOCATION", "DIM_VENDOR", "DIM_PAYMENT_TYPE", "DIM_RATE_CODE", "DIM_PASSENGER_GROUP", "DIM_DISTANCE_BAND", "AGG_TRIP_DAILY", "AGG_PICKUP_HOURLY", "AGG_DROPOFF_HOURLY", "AGG_ROUTE_MONTHLY", "AGG_TRIP_SEGMENT"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DIM_DATE
+ref table DIM_TIME
+ref table DIM_LOCATION
+ref table DIM_DROPOFF_LOCATION
+ref table DIM_VENDOR
+ref table DIM_PAYMENT_TYPE
+ref table DIM_RATE_CODE
+ref table DIM_PASSENGER_GROUP
+ref table DIM_DISTANCE_BAND
+ref table AGG_TRIP_DAILY
+ref table AGG_PICKUP_HOURLY
+ref table AGG_DROPOFF_HOURLY
+ref table AGG_ROUTE_MONTHLY
+ref table AGG_TRIP_SEGMENT
+ref table YEU_TO
+ref table KHOAN_THU
+ref table TOP_N
+ref table CHI_SO
+
+ref cultureInfo en-US
+

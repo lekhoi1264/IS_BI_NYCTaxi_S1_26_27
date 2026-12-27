@@ -1,0 +1,45 @@
+/// Zone, borough của điểm trả, chỉ dùng cho bảng tuyến đường
+table DIM_DROPOFF_LOCATION
+	lineageTag: 169460d0-8432-57e2-8cce-bae9ab9fa016
+
+	column dropoff_location_key
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: e02cfedf-4311-52a1-a4f6-7c1c0a9f2e7e
+		summarizeBy: none
+		sourceColumn: dropoff_location_key
+
+	column dropoff_zone_name
+		dataType: string
+		lineageTag: 14c5b941-f349-5f7d-aaf1-d44a180348e8
+		summarizeBy: none
+		sourceColumn: dropoff_zone_name
+
+	column dropoff_zone_label
+		dataType: string
+		lineageTag: 56220c09-3fb4-5fb8-8b19-abe08e8193f2
+		summarizeBy: none
+		sourceColumn: dropoff_zone_label
+
+	column dropoff_borough
+		dataType: string
+		lineageTag: ca72b952-501c-5203-a4ed-0de0fe4b1ad0
+		summarizeBy: none
+		sourceColumn: dropoff_borough
+
+	column dropoff_borough_group
+		dataType: string
+		lineageTag: 293e1c88-3a25-56ec-a702-42f05dac652c
+		summarizeBy: none
+		sourceColumn: dropoff_borough_group
+
+	partition DIM_DROPOFF_LOCATION = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\dim_dropoff_location.parquet"))
+				in
+				    Source
+

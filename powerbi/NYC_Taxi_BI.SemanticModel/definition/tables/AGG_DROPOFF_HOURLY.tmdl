@@ -1,0 +1,44 @@
+/// Ngày, giờ trả x zone trả
+table AGG_DROPOFF_HOURLY
+	lineageTag: 9884d3b8-74e5-5d1e-9d79-9bbd40399c68
+
+	column dropoff_date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e5f625f0-b81b-5a2e-8018-428bab0e981f
+		summarizeBy: none
+		sourceColumn: dropoff_date_key
+
+	column dropoff_time_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 30e743ee-3284-589d-a6bb-d461450f27c2
+		summarizeBy: none
+		sourceColumn: dropoff_time_key
+
+	column dropoff_location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 714d85e2-34ef-5ae6-bb04-0eab5635ed3a
+		summarizeBy: none
+		sourceColumn: dropoff_location_key
+
+	column trip_count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d80b542d-bfe9-596f-8da0-596952173283
+		summarizeBy: none
+		sourceColumn: trip_count
+
+	partition AGG_DROPOFF_HOURLY = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(ThuMucParquet & "\agg_dropoff_hourly.parquet"))
+				in
+				    Source
+
