@@ -1,0 +1,36 @@
+name: p00_tu_dong
+uuid: p00_tu_dong
+description: Chay tu dong p01 -> p02 -> p03 theo lich hang thang. Mot buoc loi thi dung, khong chay buoc sau
+type: python
+variables:
+  months: all
+  force: false
+blocks:
+- name: chay_p01_stage
+  uuid: chay_p01_stage
+  type: custom
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks: []
+  downstream_blocks:
+  - chay_p02_dds
+- name: chay_p02_dds
+  uuid: chay_p02_dds
+  type: custom
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks:
+  - chay_p01_stage
+  downstream_blocks:
+  - chay_p03_olap
+- name: chay_p03_olap
+  uuid: chay_p03_olap
+  type: custom
+  language: python
+  executor_type: local_python
+  configuration: {}
+  upstream_blocks:
+  - chay_p02_dds
+  downstream_blocks: []

@@ -34,7 +34,11 @@ Kích hoạt môi trường trước: `C:\venvs\bi\Scripts\Activate.ps1`
 | `python run.py dbt test` | Chạy riêng kiểm thử dbt |
 | `python run.py status` | Xem trạng thái nạp từng nguồn |
 
-Trong Mage, chạy lần lượt `p01_nap_stage`, `p02_nap_dds` rồi `p03_olap`. Pipeline `p01_nap_stage` có hai biến: `months` (`2023-01`, `2023-01,2023-02` hoặc `all`)
+**Chạy tự động:** pipeline `p00_tu_dong` chạy lần lượt `p01_nap_stage`, `p02_nap_dds`, `p03_olap`; một bước lỗi thì các bước sau không chạy.
+Lịch nằm trong `mage_taxi/pipelines/p00_tu_dong/triggers.yaml`: 09:00 ngày 5 hằng tháng (giờ Việt Nam), vì TLC công bố dữ liệu mỗi tháng một lần.
+Mage phải đang mở thì lịch mới chạy. Nếu lỡ giờ, Mage chạy bù khi mở lại. Sau khi chạy xong, mở Power BI và bấm **Refresh**.
+
+**Chạy tay:** trong Mage, chạy lần lượt `p01_nap_stage`, `p02_nap_dds` rồi `p03_olap`. Pipeline `p01_nap_stage` có hai biến: `months` (`2023-01`, `2023-01,2023-02` hoặc `all`)
 và `force` (`true` để nạp lại dù file không đổi).
 
 ## Cấu trúc
@@ -47,7 +51,8 @@ powerbi/                   mô hình dữ liệu và 6 trang báo cáo (định 
 mage_taxi/
   utils/                   cấu hình, khởi tạo kho, nạp stage
   data_loaders/, custom/, data_exporters/   các khối của pipeline
-  pipelines/               p01_nap_stage: Source -> Stage; p02_nap_dds: Stage -> DDS;
+  pipelines/               p00_tu_dong: chạy p01 -> p02 -> p03 theo lịch;
+                           p01_nap_stage: Source -> Stage; p02_nap_dds: Stage -> DDS;
                            p03_olap: DDS -> OLAP và xuất Parquet cho Power BI
   dbts/                    lệnh chọn model của các khối dbt
   dbt/taxi/
@@ -78,10 +83,3 @@ Bản đồ zone: `powerbi/nyc_taxi_zones.topo.json` (tạo từ Taxi Zones Shap
 
 Truy vấn trả lời Q1–Q14 và 5 phép OLAP: `notebooks/OLAP_Queries.ipynb`.
 File Parquet cho Power BI nằm trong `BI_HOME/export` (mặc định `C:/bi_taxi/export`), không push lên GitHub.
-
-## Lỗi thường gặp
-
-- **Không mở được kho / being used by another process:** DuckDB chỉ cho một chương trình ghi.
-  Đóng notebook, Power BI hoặc cửa sổ khác đang mở `warehouse.duckdb`.
-- **Đang dùng Python khác 3.11:** chưa kích hoạt môi trường.
-- Không mở kho bằng phiên bản DuckDB khác 1.5.5.
